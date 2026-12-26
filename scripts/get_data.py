@@ -3,9 +3,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import ssl
 import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile, BadZipFile
+
+import certifi
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
@@ -40,7 +43,8 @@ def main():
             archive = args.archive or (folder / "olist.zip")
             if not args.archive:
                 print("Загрузка архива Kaggle (~43 МБ)…", flush=True)
-                with urlopen(MANIFEST["download_url"], timeout=180) as response, archive.open("wb") as out:
+                context = ssl.create_default_context(cafile=certifi.where())
+                with urlopen(MANIFEST["download_url"], timeout=180, context=context) as response, archive.open("wb") as out:
                     while block := response.read(1024 * 512):
                         out.write(block)
             with ZipFile(archive) as source:
