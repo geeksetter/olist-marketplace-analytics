@@ -1,0 +1,17 @@
+{"at_utc": "2026-12-26T22:49:09.156510+00:00", "event": "run_started"}
+{"at_utc": "2026-12-26T22:49:09.157174+00:00", "event": "file_read", "table": "customers", "read": 3, "sha256": "811c6ec8c242dc1c0bfec97c91044d7ff608a5f00b7aa99914c3f83fbfb83da6"}
+{"at_utc": "2026-12-26T22:49:09.159443+00:00", "event": "file_read", "table": "products", "read": 1, "sha256": "11325f8000d8ec5ea8854154df84edd01d94c249e96261faae308a0def3fd79a"}
+{"at_utc": "2026-12-26T22:49:09.161965+00:00", "event": "file_read", "table": "sellers", "read": 1, "sha256": "71be961ffbe5c9e10bc0c4725faaaf84ecda7831abcd2cbfc1fb2a088525e178"}
+{"at_utc": "2026-12-26T22:49:09.163812+00:00", "event": "file_read", "table": "orders", "read": 3, "sha256": "4dab6ee5163c5747057a0b159623ab1a2b3fde445e10301189c6e9458e20961f"}
+{"at_utc": "2026-12-26T22:49:09.166420+00:00", "event": "file_read", "table": "order_items", "read": 3, "sha256": "a6a769681d04b96436fd559b975f5a3cc95e82691c5ca19f8b8e55c133107e8c"}
+{"at_utc": "2026-12-26T22:49:09.168526+00:00", "event": "file_read", "table": "order_payments", "read": 3, "sha256": "1fa7bcda03e5182238005a277f9ba6bd127d34935547a96e3a0fc730366b3b53"}
+{"at_utc": "2026-12-26T22:49:09.170347+00:00", "event": "file_read", "table": "order_reviews", "read": 2, "sha256": "e90df585a7470613c364a6554f235898e8a4418a3db8cd621bc3eedd79e92a48"}
+{"at_utc": "2026-12-26T22:49:09.173289+00:00", "event": "validation_passed", "accepted": 16}
+{"at_utc": "2026-12-26T22:49:09.209937+00:00", "event": "schema_verified", "tables": 7}
+{"at_utc": "2026-12-26T22:49:09.218529+00:00", "event": "table_inserted_uncommitted", "table": "customers", "inserted": 1, "unchanged": 2}
+{"at_utc": "2026-12-26T22:49:09.218611+00:00", "event": "table_inserted_uncommitted", "table": "products", "inserted": 0, "unchanged": 1}
+{"at_utc": "2026-12-26T22:49:09.218669+00:00", "event": "table_inserted_uncommitted", "table": "sellers", "inserted": 0, "unchanged": 1}
+{"at_utc": "2026-12-26T22:49:09.218789+00:00", "event": "table_inserted_uncommitted", "table": "orders", "inserted": 1, "unchanged": 2}
+{"at_utc": "2026-12-26T22:49:09.218933+00:00", "event": "table_inserted_uncommitted", "table": "order_items", "inserted": 1, "unchanged": 2}
+{"at_utc": "2026-12-26T22:49:09.221082+00:00", "event": "transaction_failed", "outcome": "rolled_back"}
+{"at_utc": "2026-12-26T22:49:09.221117+00:00", "event": "run_finished", "status": "database_failed", "transaction": "rolled_back", "read": 16, "accepted": 16, "rejected": 0, "loaded": 0, "unchanged": 8}

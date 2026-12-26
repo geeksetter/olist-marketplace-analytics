@@ -1,0 +1,626 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-12-26T22:48:41.813951+00:00",
+  "scope": "Two real CLI runs on all seven original Olist v2 CSVs; failure probes use explicitly synthetic tiny fixtures",
+  "versions": {
+    "python": "3.12.6",
+    "pandas": "3.0.3",
+    "sqlalchemy": "2.0.48",
+    "psycopg2": "2.9.12",
+    "postgresql": "postgres (PostgreSQL) 16.14 (Homebrew)"
+  },
+  "checks": [
+    "full_source_load",
+    "repeat_without_duplicates_or_money_changes",
+    "full_row_reconciliation",
+    "exported_environment_overrides_dotenv",
+    "invalid_date_does_not_change_database",
+    "orphan_reference_does_not_change_database",
+    "excess_money_precision_does_not_change_database",
+    "duplicate_source_is_rejected_without_deleting_rows",
+    "malformed_csv_is_rejected_without_changes",
+    "mid_transaction_failure_rolls_back_earlier_table_inserts",
+    "new_keys_can_extend_a_complete_snapshot",
+    "changed_existing_key_rejected_without_overwrite",
+    "target_rows_missing_from_source_are_not_deleted",
+    "incompatible_target_schema_rejected",
+    "password_absent_from_reports_and_logs",
+    "original_csv_hashes_unchanged",
+    "temporary_cluster_stopped_and_removed"
+  ],
+  "full_runs": [
+    {
+      "report": "docs/etl_examples/first_load/report.json",
+      "totals": {
+        "read": 550688,
+        "accepted": 550688,
+        "rejected": 0,
+        "loaded": 550688,
+        "unchanged": 0
+      },
+      "transaction": "committed",
+      "tables": {
+        "customers": {
+          "file": "olist_customers_dataset.csv",
+          "read": 99441,
+          "read_complete": true,
+          "accepted": 99441,
+          "rejected": 0,
+          "staged": 99441,
+          "insert_attempted": 99441,
+          "loaded": 99441,
+          "unchanged": 0,
+          "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+          "empty_to_null": {
+            "customer_id": 0,
+            "customer_unique_id": 0,
+            "customer_zip_code_prefix": 0,
+            "customer_city": 0,
+            "customer_state": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 99441,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 99441,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "products": {
+          "file": "olist_products_dataset.csv",
+          "read": 32951,
+          "read_complete": true,
+          "accepted": 32951,
+          "rejected": 0,
+          "staged": 32951,
+          "insert_attempted": 32951,
+          "loaded": 32951,
+          "unchanged": 0,
+          "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+          "empty_to_null": {
+            "product_id": 0,
+            "product_category_name": 610,
+            "product_name_lenght": 610,
+            "product_description_lenght": 610,
+            "product_photos_qty": 610,
+            "product_weight_g": 2,
+            "product_length_cm": 2,
+            "product_height_cm": 2,
+            "product_width_cm": 2
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 32951,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 32951,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "sellers": {
+          "file": "olist_sellers_dataset.csv",
+          "read": 3095,
+          "read_complete": true,
+          "accepted": 3095,
+          "rejected": 0,
+          "staged": 3095,
+          "insert_attempted": 3095,
+          "loaded": 3095,
+          "unchanged": 0,
+          "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+          "empty_to_null": {
+            "seller_id": 0,
+            "seller_zip_code_prefix": 0,
+            "seller_city": 0,
+            "seller_state": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 3095,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 3095,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "orders": {
+          "file": "olist_orders_dataset.csv",
+          "read": 99441,
+          "read_complete": true,
+          "accepted": 99441,
+          "rejected": 0,
+          "staged": 99441,
+          "insert_attempted": 99441,
+          "loaded": 99441,
+          "unchanged": 0,
+          "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+          "empty_to_null": {
+            "order_id": 0,
+            "customer_id": 0,
+            "order_status": 0,
+            "order_purchase_timestamp": 0,
+            "order_approved_at": 160,
+            "order_delivered_carrier_date": 1783,
+            "order_delivered_customer_date": 2965,
+            "order_estimated_delivery_date": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 99441,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 99441,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "order_items": {
+          "file": "olist_order_items_dataset.csv",
+          "read": 112650,
+          "read_complete": true,
+          "accepted": 112650,
+          "rejected": 0,
+          "staged": 112650,
+          "insert_attempted": 112650,
+          "loaded": 112650,
+          "unchanged": 0,
+          "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+          "empty_to_null": {
+            "order_id": 0,
+            "order_item_id": 0,
+            "product_id": 0,
+            "seller_id": 0,
+            "shipping_limit_date": 0,
+            "price": 0,
+            "freight_value": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 112650,
+            "money": {
+              "price": "13591643.70",
+              "freight_value": "2251909.54"
+            }
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {
+              "price": "0.00",
+              "freight_value": "0.00"
+            }
+          },
+          "database_after": {
+            "rows": 112650,
+            "money": {
+              "price": "13591643.70",
+              "freight_value": "2251909.54"
+            }
+          },
+          "all_values_match_source": true
+        },
+        "order_payments": {
+          "file": "olist_order_payments_dataset.csv",
+          "read": 103886,
+          "read_complete": true,
+          "accepted": 103886,
+          "rejected": 0,
+          "staged": 103886,
+          "insert_attempted": 103886,
+          "loaded": 103886,
+          "unchanged": 0,
+          "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+          "empty_to_null": {
+            "order_id": 0,
+            "payment_sequential": 0,
+            "payment_type": 0,
+            "payment_installments": 0,
+            "payment_value": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 103886,
+            "money": {
+              "payment_value": "16008872.12"
+            }
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {
+              "payment_value": "0.00"
+            }
+          },
+          "database_after": {
+            "rows": 103886,
+            "money": {
+              "payment_value": "16008872.12"
+            }
+          },
+          "all_values_match_source": true
+        },
+        "order_reviews": {
+          "file": "olist_order_reviews_dataset.csv",
+          "read": 99224,
+          "read_complete": true,
+          "accepted": 99224,
+          "rejected": 0,
+          "staged": 99224,
+          "insert_attempted": 99224,
+          "loaded": 99224,
+          "unchanged": 0,
+          "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+          "empty_to_null": {
+            "review_id": 0,
+            "order_id": 0,
+            "review_score": 0,
+            "review_comment_title": 87656,
+            "review_comment_message": 58247,
+            "review_creation_date": 0,
+            "review_answer_timestamp": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 99224,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 0,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 99224,
+            "money": {}
+          },
+          "all_values_match_source": true
+        }
+      },
+      "issues_summary": {
+        "warning:orders:order_delivered_carrier_date_before_order_approved_at": 1359,
+        "warning:orders:order_delivered_customer_date_before_order_delivered_carrier_date": 23,
+        "warning:orders:delivered_without_delivery_date": 8,
+        "warning:products:zero_product_weight_g": 4,
+        "warning:order_payments:zero_payment_installments": 2,
+        "warning:order_payments:zero_payment_value": 9
+      }
+    },
+    {
+      "report": "docs/etl_examples/repeat_load/report.json",
+      "totals": {
+        "read": 550688,
+        "accepted": 550688,
+        "rejected": 0,
+        "loaded": 0,
+        "unchanged": 550688
+      },
+      "transaction": "committed",
+      "tables": {
+        "customers": {
+          "file": "olist_customers_dataset.csv",
+          "read": 99441,
+          "read_complete": true,
+          "accepted": 99441,
+          "rejected": 0,
+          "staged": 99441,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 99441,
+          "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+          "empty_to_null": {
+            "customer_id": 0,
+            "customer_unique_id": 0,
+            "customer_zip_code_prefix": 0,
+            "customer_city": 0,
+            "customer_state": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 99441,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 99441,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 99441,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "products": {
+          "file": "olist_products_dataset.csv",
+          "read": 32951,
+          "read_complete": true,
+          "accepted": 32951,
+          "rejected": 0,
+          "staged": 32951,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 32951,
+          "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+          "empty_to_null": {
+            "product_id": 0,
+            "product_category_name": 610,
+            "product_name_lenght": 610,
+            "product_description_lenght": 610,
+            "product_photos_qty": 610,
+            "product_weight_g": 2,
+            "product_length_cm": 2,
+            "product_height_cm": 2,
+            "product_width_cm": 2
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 32951,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 32951,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 32951,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "sellers": {
+          "file": "olist_sellers_dataset.csv",
+          "read": 3095,
+          "read_complete": true,
+          "accepted": 3095,
+          "rejected": 0,
+          "staged": 3095,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 3095,
+          "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+          "empty_to_null": {
+            "seller_id": 0,
+            "seller_zip_code_prefix": 0,
+            "seller_city": 0,
+            "seller_state": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 3095,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 3095,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 3095,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "orders": {
+          "file": "olist_orders_dataset.csv",
+          "read": 99441,
+          "read_complete": true,
+          "accepted": 99441,
+          "rejected": 0,
+          "staged": 99441,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 99441,
+          "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+          "empty_to_null": {
+            "order_id": 0,
+            "customer_id": 0,
+            "order_status": 0,
+            "order_purchase_timestamp": 0,
+            "order_approved_at": 160,
+            "order_delivered_carrier_date": 1783,
+            "order_delivered_customer_date": 2965,
+            "order_estimated_delivery_date": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 99441,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 99441,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 99441,
+            "money": {}
+          },
+          "all_values_match_source": true
+        },
+        "order_items": {
+          "file": "olist_order_items_dataset.csv",
+          "read": 112650,
+          "read_complete": true,
+          "accepted": 112650,
+          "rejected": 0,
+          "staged": 112650,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 112650,
+          "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+          "empty_to_null": {
+            "order_id": 0,
+            "order_item_id": 0,
+            "product_id": 0,
+            "seller_id": 0,
+            "shipping_limit_date": 0,
+            "price": 0,
+            "freight_value": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 112650,
+            "money": {
+              "price": "13591643.70",
+              "freight_value": "2251909.54"
+            }
+          },
+          "database_before": {
+            "rows": 112650,
+            "money": {
+              "price": "13591643.70",
+              "freight_value": "2251909.54"
+            }
+          },
+          "database_after": {
+            "rows": 112650,
+            "money": {
+              "price": "13591643.70",
+              "freight_value": "2251909.54"
+            }
+          },
+          "all_values_match_source": true
+        },
+        "order_payments": {
+          "file": "olist_order_payments_dataset.csv",
+          "read": 103886,
+          "read_complete": true,
+          "accepted": 103886,
+          "rejected": 0,
+          "staged": 103886,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 103886,
+          "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+          "empty_to_null": {
+            "order_id": 0,
+            "payment_sequential": 0,
+            "payment_type": 0,
+            "payment_installments": 0,
+            "payment_value": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 103886,
+            "money": {
+              "payment_value": "16008872.12"
+            }
+          },
+          "database_before": {
+            "rows": 103886,
+            "money": {
+              "payment_value": "16008872.12"
+            }
+          },
+          "database_after": {
+            "rows": 103886,
+            "money": {
+              "payment_value": "16008872.12"
+            }
+          },
+          "all_values_match_source": true
+        },
+        "order_reviews": {
+          "file": "olist_order_reviews_dataset.csv",
+          "read": 99224,
+          "read_complete": true,
+          "accepted": 99224,
+          "rejected": 0,
+          "staged": 99224,
+          "insert_attempted": 0,
+          "loaded": 0,
+          "unchanged": 99224,
+          "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+          "empty_to_null": {
+            "review_id": 0,
+            "order_id": 0,
+            "review_score": 0,
+            "review_comment_title": 87656,
+            "review_comment_message": 58247,
+            "review_creation_date": 0,
+            "review_answer_timestamp": 0
+          },
+          "exact_duplicate_extra_rows": 0,
+          "source": {
+            "rows": 99224,
+            "money": {}
+          },
+          "database_before": {
+            "rows": 99224,
+            "money": {}
+          },
+          "database_after": {
+            "rows": 99224,
+            "money": {}
+          },
+          "all_values_match_source": true
+        }
+      },
+      "issues_summary": {
+        "warning:orders:order_delivered_carrier_date_before_order_approved_at": 1359,
+        "warning:orders:order_delivered_customer_date_before_order_delivered_carrier_date": 23,
+        "warning:orders:delivered_without_delivery_date": 8,
+        "warning:products:zero_product_weight_g": 4,
+        "warning:order_payments:zero_payment_installments": 2,
+        "warning:order_payments:zero_payment_value": 9
+      }
+    }
+  ],
+  "failure_examples": [
+    {
+      "case": "invalid_date",
+      "status": "validation_failed",
+      "transaction": "not_started",
+      "report": "docs/etl_examples/invalid_date/report.json"
+    },
+    {
+      "case": "orphan_reference",
+      "status": "validation_failed",
+      "transaction": "not_started",
+      "report": "docs/etl_examples/orphan_reference/report.json"
+    },
+    {
+      "case": "excess_money_precision",
+      "status": "validation_failed",
+      "transaction": "not_started",
+      "report": "docs/etl_examples/excess_money_precision/report.json"
+    },
+    {
+      "case": "mid_transaction_failure",
+      "status": "database_failed",
+      "transaction": "rolled_back",
+      "report": "docs/etl_examples/mid_transaction_failure/report.json"
+    }
+  ],
+  "artifacts_sha256": {
+    "etl/__init__.py": "badd7c851d613c7c14ada1969c6d835844abae780c9d7bb7f7434784e8be7990",
+    "etl/audit.py": "ac9db98d101f499138871559af1371fa64200a1cc36137fe253c19ac2a4ef9b8",
+    "etl/config.py": "a86d0c7ae7211b6e7d404b76d254a129fe4127a16525fa0e249ac51ec6c2b139",
+    "etl/contracts.py": "6a4d583a12402c6494339ac028182d42b5bf93a2091c8ef4f876ed29042d165d",
+    "etl/database.py": "451ecc963bbdc30e68ccb5812e47a3f3a9a1eb282ff0df21abb6e8d2a648f979",
+    "etl/extract.py": "240a36e030e2c0ba631ebf92b1cfa12a4e6020b713401ddba4bd38f1cf383681",
+    "etl/load_data.py": "5b14d423dfbeda91ffdacb5284c604b4289ae63b14e21f360109ae381d0e2c1d",
+    "etl/validate.py": "f8f1d291f32315263cb11a5d6cecbd89f3171202661fc0f149f920bd89b35fe8",
+    "database/schema.sql": "cc66bf10f04814c8f40dbe05ec69451b315011ad0be6c2db6604119c0af3f0f3",
+    "scripts/verify_etl.py": "c9b97b8dfe34d59a468679f2615cf56fd19b425312c391b48396b7d70652cd4f"
+  },
+  "completed_at_utc": "2026-12-26T22:49:10.438641+00:00"
+}

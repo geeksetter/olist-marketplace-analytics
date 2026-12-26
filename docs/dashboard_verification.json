@@ -1,0 +1,477 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-12-26T22:49:05.078042+00:00",
+  "source_rows_loaded": 550688,
+  "cases": [
+    {
+      "name": "all",
+      "start_inclusive": "2016-09-04",
+      "end_inclusive": "2018-10-17",
+      "category": null,
+      "state": null,
+      "pages": {
+        "overview": {
+          "cards": [
+            "13,22 млн",
+            "96 478",
+            "137,04 BRL",
+            "93 358"
+          ],
+          "exact_sql_summary": {
+            "orders": 96478,
+            "unique_customers": 93358,
+            "items": "110197",
+            "item_sales_brl": "13221498.11",
+            "freight_brl": "2198275.64",
+            "average_order_value_brl": "137.04",
+            "orders_without_payment": 1
+          },
+          "charts": 3
+        },
+        "customers": {
+          "cards": [
+            "93 358",
+            "93 358",
+            "0",
+            "2 801"
+          ],
+          "exact_sql_summary": {
+            "active_customers": 93358,
+            "repeat_within_period_customers": 2801,
+            "repeat_within_period_rate": "0.030003",
+            "returning_from_before_period_customers": 0,
+            "returning_from_before_period_rate": "0.000000",
+            "new_to_marketplace_customers": 93358,
+            "orders": "96478",
+            "orders_per_customer": "1.0334",
+            "item_sales_brl": "13221498.11",
+            "average_order_value_brl": "137.04"
+          },
+          "charts": 3
+        },
+        "products": {
+          "cards": [
+            "110 197",
+            "74",
+            "119,98 BRL",
+            "13,22 млн"
+          ],
+          "exact_sql_summary": {
+            "orders": 96478,
+            "items": 110197,
+            "categories": 74,
+            "item_sales_brl": "13221498.11",
+            "average_item_price_brl": "119.98"
+          },
+          "charts": 2
+        },
+        "delivery": {
+          "cards": [
+            "12,56",
+            "10,22",
+            "6,77 %",
+            "4,16"
+          ],
+          "exact_sql_summary": {
+            "orders": 96478,
+            "duration_observed_orders": 96470,
+            "missing_delivery_date_orders": 8,
+            "invalid_delivery_date_orders": 0,
+            "average_delivery_days": "12.558",
+            "median_delivery_days": "10.217",
+            "lateness_observed_orders": 96470,
+            "late_orders": 6534,
+            "late_delivery_rate": "0.067731",
+            "reviewed_orders": 95832,
+            "review_coverage_rate": "0.993304",
+            "average_latest_review_score": "4.156"
+          },
+          "charts": 3
+        }
+      }
+    },
+    {
+      "name": "category",
+      "start_inclusive": "2016-09-04",
+      "end_inclusive": "2018-10-17",
+      "category": "cama_mesa_banho",
+      "state": null,
+      "pages": {
+        "overview": {
+          "cards": [
+            "1,02 млн",
+            "9 272",
+            "110,38 BRL",
+            "9 008"
+          ],
+          "exact_sql_summary": {
+            "orders": 9272,
+            "unique_customers": 9008,
+            "items": "10953",
+            "item_sales_brl": "1023434.76",
+            "freight_brl": "201774.50",
+            "average_order_value_brl": "110.38",
+            "orders_without_payment": 0
+          },
+          "charts": 3
+        },
+        "customers": {
+          "cards": [
+            "9 008",
+            "9 008",
+            "0",
+            "245"
+          ],
+          "exact_sql_summary": {
+            "active_customers": 9008,
+            "repeat_within_period_customers": 245,
+            "repeat_within_period_rate": "0.027198",
+            "returning_from_before_period_customers": 0,
+            "returning_from_before_period_rate": "0.000000",
+            "new_to_marketplace_customers": 9008,
+            "orders": "9272",
+            "orders_per_customer": "1.0293",
+            "item_sales_brl": "1023434.76",
+            "average_order_value_brl": "110.38"
+          },
+          "charts": 3
+        },
+        "products": {
+          "cards": [
+            "10 953",
+            "1",
+            "93,44 BRL",
+            "1,02 млн"
+          ],
+          "exact_sql_summary": {
+            "orders": 9272,
+            "items": 10953,
+            "categories": 1,
+            "item_sales_brl": "1023434.76",
+            "average_item_price_brl": "93.44"
+          },
+          "charts": 2
+        },
+        "delivery": {
+          "cards": [
+            "12,99",
+            "10,71",
+            "7,43 %",
+            "4,00"
+          ],
+          "exact_sql_summary": {
+            "orders": 9272,
+            "duration_observed_orders": 9272,
+            "missing_delivery_date_orders": 0,
+            "invalid_delivery_date_orders": 0,
+            "average_delivery_days": "12.990",
+            "median_delivery_days": "10.714",
+            "lateness_observed_orders": 9272,
+            "late_orders": 689,
+            "late_delivery_rate": "0.074310",
+            "reviewed_orders": 9177,
+            "review_coverage_rate": "0.989754",
+            "average_latest_review_score": "3.999"
+          },
+          "charts": 3
+        }
+      }
+    },
+    {
+      "name": "region",
+      "start_inclusive": "2016-09-04",
+      "end_inclusive": "2018-10-17",
+      "category": null,
+      "state": "SP",
+      "pages": {
+        "overview": {
+          "cards": [
+            "5,07 млн",
+            "40 501",
+            "125,12 BRL",
+            "39 156"
+          ],
+          "exact_sql_summary": {
+            "orders": 40501,
+            "unique_customers": 39156,
+            "items": "46448",
+            "item_sales_brl": "5067633.16",
+            "freight_brl": "702069.99",
+            "average_order_value_brl": "125.12",
+            "orders_without_payment": 1
+          },
+          "charts": 3
+        },
+        "customers": {
+          "cards": [
+            "39 156",
+            "39 156",
+            "0",
+            "1 213"
+          ],
+          "exact_sql_summary": {
+            "active_customers": 39156,
+            "repeat_within_period_customers": 1213,
+            "repeat_within_period_rate": "0.030979",
+            "returning_from_before_period_customers": 0,
+            "returning_from_before_period_rate": "0.000000",
+            "new_to_marketplace_customers": 39156,
+            "orders": "40501",
+            "orders_per_customer": "1.0343",
+            "item_sales_brl": "5067633.16",
+            "average_order_value_brl": "125.12"
+          },
+          "charts": 3
+        },
+        "products": {
+          "cards": [
+            "46 448",
+            "73",
+            "109,10 BRL",
+            "5,07 млн"
+          ],
+          "exact_sql_summary": {
+            "orders": 40501,
+            "items": 46448,
+            "categories": 73,
+            "item_sales_brl": "5067633.16",
+            "average_item_price_brl": "109.10"
+          },
+          "charts": 2
+        },
+        "delivery": {
+          "cards": [
+            "8,76",
+            "7,21",
+            "4,49 %",
+            "4,25"
+          ],
+          "exact_sql_summary": {
+            "orders": 40501,
+            "duration_observed_orders": 40494,
+            "missing_delivery_date_orders": 7,
+            "invalid_delivery_date_orders": 0,
+            "average_delivery_days": "8.761",
+            "median_delivery_days": "7.210",
+            "lateness_observed_orders": 40494,
+            "late_orders": 1820,
+            "late_delivery_rate": "0.044945",
+            "reviewed_orders": 40273,
+            "review_coverage_rate": "0.994371",
+            "average_latest_review_score": "4.246"
+          },
+          "charts": 3
+        }
+      }
+    },
+    {
+      "name": "combined",
+      "start_inclusive": "2017-06-15",
+      "end_inclusive": "2017-09-07",
+      "category": "cama_mesa_banho",
+      "state": "SP",
+      "pages": {
+        "overview": {
+          "cards": [
+            "60,18 тыс.",
+            "528",
+            "113,98 BRL",
+            "517"
+          ],
+          "exact_sql_summary": {
+            "orders": 528,
+            "unique_customers": 517,
+            "items": "606",
+            "item_sales_brl": "60179.78",
+            "freight_brl": "8715.09",
+            "average_order_value_brl": "113.98",
+            "orders_without_payment": 0
+          },
+          "charts": 3
+        },
+        "customers": {
+          "cards": [
+            "517",
+            "513",
+            "4",
+            "11"
+          ],
+          "exact_sql_summary": {
+            "active_customers": 517,
+            "repeat_within_period_customers": 11,
+            "repeat_within_period_rate": "0.021277",
+            "returning_from_before_period_customers": 4,
+            "returning_from_before_period_rate": "0.007737",
+            "new_to_marketplace_customers": 513,
+            "orders": "528",
+            "orders_per_customer": "1.0213",
+            "item_sales_brl": "60179.78",
+            "average_order_value_brl": "113.98"
+          },
+          "charts": 3
+        },
+        "products": {
+          "cards": [
+            "606",
+            "1",
+            "99,31 BRL",
+            "60,18 тыс."
+          ],
+          "exact_sql_summary": {
+            "orders": 528,
+            "items": 606,
+            "categories": 1,
+            "item_sales_brl": "60179.78",
+            "average_item_price_brl": "99.31"
+          },
+          "charts": 2
+        },
+        "delivery": {
+          "cards": [
+            "8,88",
+            "8,18",
+            "1,52 %",
+            "4,24"
+          ],
+          "exact_sql_summary": {
+            "orders": 528,
+            "duration_observed_orders": 528,
+            "missing_delivery_date_orders": 0,
+            "invalid_delivery_date_orders": 0,
+            "average_delivery_days": "8.883",
+            "median_delivery_days": "8.183",
+            "lateness_observed_orders": 528,
+            "late_orders": 8,
+            "late_delivery_rate": "0.015152",
+            "reviewed_orders": 523,
+            "review_coverage_rate": "0.990530",
+            "average_latest_review_score": "4.239"
+          },
+          "charts": 3
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "start_inclusive": "2016-09-04",
+      "end_inclusive": "2016-09-04",
+      "category": null,
+      "state": null,
+      "pages": {
+        "overview": {
+          "cards": [
+            "0,00",
+            "0",
+            "—",
+            "0"
+          ],
+          "exact_sql_summary": {
+            "orders": 0,
+            "unique_customers": 0,
+            "items": "0",
+            "item_sales_brl": "0",
+            "freight_brl": "0",
+            "average_order_value_brl": null,
+            "orders_without_payment": 0
+          },
+          "charts": 0
+        },
+        "customers": {
+          "cards": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "exact_sql_summary": {
+            "active_customers": 0,
+            "repeat_within_period_customers": 0,
+            "repeat_within_period_rate": null,
+            "returning_from_before_period_customers": 0,
+            "returning_from_before_period_rate": null,
+            "new_to_marketplace_customers": 0,
+            "orders": "0",
+            "orders_per_customer": null,
+            "item_sales_brl": "0",
+            "average_order_value_brl": null
+          },
+          "charts": 0
+        },
+        "products": {
+          "cards": [
+            "0",
+            "0",
+            "—",
+            "0,00"
+          ],
+          "exact_sql_summary": {
+            "orders": 0,
+            "items": 0,
+            "categories": 0,
+            "item_sales_brl": "0",
+            "average_item_price_brl": null
+          },
+          "charts": 0
+        },
+        "delivery": {
+          "cards": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "exact_sql_summary": {
+            "orders": 0,
+            "duration_observed_orders": 0,
+            "missing_delivery_date_orders": 0,
+            "invalid_delivery_date_orders": 0,
+            "average_delivery_days": null,
+            "median_delivery_days": null,
+            "lateness_observed_orders": 0,
+            "late_orders": 0,
+            "late_delivery_rate": null,
+            "reviewed_orders": 0,
+            "review_coverage_rate": null,
+            "average_latest_review_score": null
+          },
+          "charts": 0
+        }
+      }
+    }
+  ],
+  "checks": [
+    "20_page_filter_scenarios_match_exact_sql",
+    "inclusive_end_date_next_day_exclusive_sql",
+    "filters_persist_across_pages",
+    "new_product_summary_matches_raw_core",
+    "frequency_matches_person_level_details_and_zero_filled_bins",
+    "empty_cards_and_guidance",
+    "missing_ratios_display_dash",
+    "category_parameter_cannot_change_sql",
+    "cache_reuses_result",
+    "refresh_button_invalidates_and_preserves_filters",
+    "unavailable_database_safe_message_no_raw_exception_or_password"
+  ],
+  "unavailable_message": "Не удалось получить данные из PostgreSQL.",
+  "versions": {
+    "streamlit": "1.66.0",
+    "plotly": "6.9.0",
+    "pandas": "3.0.3",
+    "SQLAlchemy": "2.0.48",
+    "psycopg2-binary": "2.9.12",
+    "playwright": "1.60.0"
+  },
+  "artifact_sha256": {
+    "dashboard/__init__.py": "c7d9f3579ed574362e13eb644db3abcc38c3c525665c1469dd2961c582592d2d",
+    "dashboard/app.py": "e992ba01fd7f84fff4b30f12167220531bd68f9b825cadda23eb4d596f1216f2",
+    "dashboard/charts.py": "cb4de5f66b67ea94552efccf77935d6fde3b482eb9122855863deed349e6cd26",
+    "dashboard/data.py": "9437d7a5fcdcc3791b9eb7806d963f613cae3d5bdce5f8eb4a0f9cc329d395b9",
+    "dashboard/ui.py": "94f8d6e7b4e1a276678bde044df1300f3ccb393a300df247f0eedabb47fab85d",
+    "dashboard/views/customers.py": "515eef739af27b09e511d765a351be6e236c213f3947a45fb1c38c0f971968aa",
+    "dashboard/views/delivery.py": "30962eab710fb26a106905c324f81380a1547cf365fa05c6622d1dc2103fcd06",
+    "dashboard/views/overview.py": "34eb2fd6314b01f59348b8c73dbfc497477a1fc1258c7e701213f949a76f8e00",
+    "dashboard/views/products.py": "ecb4a031d84bb49a1426eab0666c1ae64d455d2a159923c4d0b944898db0af9d",
+    "analytics/dashboard.sql": "b0428335156538d372ffe0df40b9c6e842bddf78e32e457cf294fcdb7791b084"
+  },
+  "finished_at_utc": "2026-12-26T22:49:47.669180+00:00"
+}

@@ -1,0 +1,834 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-12-26T22:49:10.986561+00:00",
+  "checks": [
+    "views_reapply_without_drop",
+    "all_static_controls_pass",
+    "full_olist_raw_reconciliation_all_four_directions",
+    "arbitrary_dates_category_and_region_raw_reconciliation",
+    "actual_cli_returns_valid_json",
+    "mixed_categories_money_additive_order_counts_nonadditive",
+    "multiple_items_payments_reviews_do_not_multiply_money",
+    "repeat_within_period_distinguished_from_prior_history",
+    "prior_history_ignores_category_and_region_filters",
+    "half_open_timestamp_boundaries",
+    "missing_months_zero_filled_without_lag_jumps",
+    "partial_months_disable_mom",
+    "unknown_category_preserved",
+    "latest_review_once_per_order",
+    "missing_invalid_delivery_excluded_from_denominators",
+    "empty_selection_zero_counts_null_ratios",
+    "invalid_period_raises_22023",
+    "temporary_cluster_removed",
+    "original_csv_unchanged"
+  ],
+  "postgresql_version": "16.14 (Homebrew)",
+  "controls": [
+    {
+      "check_name": "category_freight_adds_up",
+      "actual": "2251909.54",
+      "expected": "2251909.54",
+      "passed": true
+    },
+    {
+      "check_name": "category_rows_match_positions",
+      "actual": "112650",
+      "expected": "112650",
+      "passed": true
+    },
+    {
+      "check_name": "category_sales_add_up",
+      "actual": "13591643.70",
+      "expected": "13591643.70",
+      "passed": true
+    },
+    {
+      "check_name": "category_unique_order_keys",
+      "actual": "99470",
+      "expected": "99470",
+      "passed": true
+    },
+    {
+      "check_name": "completed_sale_orders",
+      "actual": "96478",
+      "expected": "96478",
+      "passed": true
+    },
+    {
+      "check_name": "customer_history_first_purchase_mismatches",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check_name": "customer_history_unique_people",
+      "actual": "93358",
+      "expected": "93358",
+      "passed": true
+    },
+    {
+      "check_name": "freight_at_order_grain",
+      "actual": "2251909.54",
+      "expected": "2251909.54",
+      "passed": true
+    },
+    {
+      "check_name": "item_sales_at_order_grain",
+      "actual": "13591643.70",
+      "expected": "13591643.70",
+      "passed": true
+    },
+    {
+      "check_name": "item_view_rows",
+      "actual": "112650",
+      "expected": "112650",
+      "passed": true
+    },
+    {
+      "check_name": "item_view_unique_keys",
+      "actual": "112650",
+      "expected": "112650",
+      "passed": true
+    },
+    {
+      "check_name": "late_order_count",
+      "actual": "6534",
+      "expected": "6534",
+      "passed": true
+    },
+    {
+      "check_name": "latest_review_selection_mismatches",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check_name": "one_selected_review_per_reviewed_order",
+      "actual": "98673",
+      "expected": "98673",
+      "passed": true
+    },
+    {
+      "check_name": "order_view_rows",
+      "actual": "99441",
+      "expected": "99441",
+      "passed": true
+    },
+    {
+      "check_name": "order_view_unique_keys",
+      "actual": "99441",
+      "expected": "99441",
+      "passed": true
+    },
+    {
+      "check_name": "payment_rows_preserved",
+      "actual": "103886",
+      "expected": "103886",
+      "passed": true
+    },
+    {
+      "check_name": "payments_at_order_grain",
+      "actual": "16008872.12",
+      "expected": "16008872.12",
+      "passed": true
+    },
+    {
+      "check_name": "reserved_category_key_collisions",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "check_name": "review_rows_preserved",
+      "actual": "99224",
+      "expected": "99224",
+      "passed": true
+    },
+    {
+      "check_name": "source_orders_present",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    }
+  ],
+  "full_olist": {
+    "sales": {
+      "orders": 96478,
+      "unique_customers": 93358,
+      "items": "110197",
+      "item_sales_brl": "13221498.11",
+      "freight_brl": "2198275.64",
+      "average_order_value_brl": "137.04",
+      "orders_without_payment": 1
+    },
+    "customers": {
+      "active_customers": 93358,
+      "repeat_within_period_customers": 2801,
+      "repeat_within_period_rate": "0.030003",
+      "returning_from_before_period_customers": 0,
+      "returning_from_before_period_rate": "0.000000",
+      "new_to_marketplace_customers": 93358,
+      "orders": "96478",
+      "orders_per_customer": "1.0334",
+      "item_sales_brl": "13221498.11",
+      "average_order_value_brl": "137.04"
+    },
+    "delivery": {
+      "orders": 96478,
+      "duration_observed_orders": 96470,
+      "missing_delivery_date_orders": 8,
+      "invalid_delivery_date_orders": 0,
+      "average_delivery_days": "12.558",
+      "median_delivery_days": "10.217",
+      "lateness_observed_orders": 96470,
+      "late_orders": 6534,
+      "late_delivery_rate": "0.067731",
+      "reviewed_orders": 95832,
+      "review_coverage_rate": "0.993304",
+      "average_latest_review_score": "4.156"
+    },
+    "monthly": [
+      {
+        "month": "2016-09-01",
+        "orders": 1,
+        "unique_customers": 1,
+        "item_sales_brl": "134.97",
+        "source_orders": 4,
+        "full_month_in_request": true,
+        "within_observed_date_span": false,
+        "previous_month_item_sales_brl": null,
+        "previous_month_orders": null,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2016-10-01",
+        "orders": 265,
+        "unique_customers": 262,
+        "item_sales_brl": "40325.11",
+        "source_orders": 324,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "134.97",
+        "previous_month_orders": 1,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2016-11-01",
+        "orders": 0,
+        "unique_customers": 0,
+        "item_sales_brl": "0",
+        "source_orders": 0,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "40325.11",
+        "previous_month_orders": 265,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2016-12-01",
+        "orders": 1,
+        "unique_customers": 1,
+        "item_sales_brl": "10.90",
+        "source_orders": 1,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "0",
+        "previous_month_orders": 0,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2017-01-01",
+        "orders": 750,
+        "unique_customers": 718,
+        "item_sales_brl": "111798.36",
+        "source_orders": 800,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "10.90",
+        "previous_month_orders": 1,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "10255.730275",
+        "orders_mom_rate": "749.000000"
+      },
+      {
+        "month": "2017-02-01",
+        "orders": 1653,
+        "unique_customers": 1630,
+        "item_sales_brl": "234223.40",
+        "source_orders": 1780,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "111798.36",
+        "previous_month_orders": 750,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "1.095052",
+        "orders_mom_rate": "1.204000"
+      },
+      {
+        "month": "2017-03-01",
+        "orders": 2546,
+        "unique_customers": 2508,
+        "item_sales_brl": "359198.85",
+        "source_orders": 2682,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "234223.40",
+        "previous_month_orders": 1653,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.533574",
+        "orders_mom_rate": "0.540230"
+      },
+      {
+        "month": "2017-04-01",
+        "orders": 2303,
+        "unique_customers": 2274,
+        "item_sales_brl": "340669.68",
+        "source_orders": 2404,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "359198.85",
+        "previous_month_orders": 2546,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-0.051585",
+        "orders_mom_rate": "-0.095444"
+      },
+      {
+        "month": "2017-05-01",
+        "orders": 3546,
+        "unique_customers": 3479,
+        "item_sales_brl": "489338.25",
+        "source_orders": 3700,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "340669.68",
+        "previous_month_orders": 2303,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.436401",
+        "orders_mom_rate": "0.539731"
+      },
+      {
+        "month": "2017-06-01",
+        "orders": 3135,
+        "unique_customers": 3076,
+        "item_sales_brl": "421923.37",
+        "source_orders": 3245,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "489338.25",
+        "previous_month_orders": 3546,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-0.137767",
+        "orders_mom_rate": "-0.115905"
+      },
+      {
+        "month": "2017-07-01",
+        "orders": 3872,
+        "unique_customers": 3802,
+        "item_sales_brl": "481604.52",
+        "source_orders": 4026,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "421923.37",
+        "previous_month_orders": 3135,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.141450",
+        "orders_mom_rate": "0.235088"
+      },
+      {
+        "month": "2017-08-01",
+        "orders": 4193,
+        "unique_customers": 4114,
+        "item_sales_brl": "554699.70",
+        "source_orders": 4331,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "481604.52",
+        "previous_month_orders": 3872,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.151774",
+        "orders_mom_rate": "0.082903"
+      },
+      {
+        "month": "2017-09-01",
+        "orders": 4150,
+        "unique_customers": 4083,
+        "item_sales_brl": "607399.67",
+        "source_orders": 4285,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "554699.70",
+        "previous_month_orders": 4193,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.095006",
+        "orders_mom_rate": "-0.010255"
+      },
+      {
+        "month": "2017-10-01",
+        "orders": 4478,
+        "unique_customers": 4417,
+        "item_sales_brl": "648247.65",
+        "source_orders": 4631,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "607399.67",
+        "previous_month_orders": 4150,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.067251",
+        "orders_mom_rate": "0.079036"
+      },
+      {
+        "month": "2017-11-01",
+        "orders": 7289,
+        "unique_customers": 7183,
+        "item_sales_brl": "987765.37",
+        "source_orders": 7544,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "648247.65",
+        "previous_month_orders": 4478,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.523747",
+        "orders_mom_rate": "0.627736"
+      },
+      {
+        "month": "2017-12-01",
+        "orders": 5513,
+        "unique_customers": 5450,
+        "item_sales_brl": "726033.19",
+        "source_orders": 5673,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "987765.37",
+        "previous_month_orders": 7289,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-0.264974",
+        "orders_mom_rate": "-0.243655"
+      },
+      {
+        "month": "2018-01-01",
+        "orders": 7069,
+        "unique_customers": 6974,
+        "item_sales_brl": "924645.00",
+        "source_orders": 7269,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "726033.19",
+        "previous_month_orders": 5513,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.273557",
+        "orders_mom_rate": "0.282242"
+      },
+      {
+        "month": "2018-02-01",
+        "orders": 6555,
+        "unique_customers": 6400,
+        "item_sales_brl": "826437.13",
+        "source_orders": 6728,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "924645.00",
+        "previous_month_orders": 7069,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-0.106211",
+        "orders_mom_rate": "-0.072712"
+      },
+      {
+        "month": "2018-03-01",
+        "orders": 7003,
+        "unique_customers": 6914,
+        "item_sales_brl": "953356.25",
+        "source_orders": 7211,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "826437.13",
+        "previous_month_orders": 6555,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.153574",
+        "orders_mom_rate": "0.068345"
+      },
+      {
+        "month": "2018-04-01",
+        "orders": 6798,
+        "unique_customers": 6744,
+        "item_sales_brl": "973534.09",
+        "source_orders": 6939,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "953356.25",
+        "previous_month_orders": 7003,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.021165",
+        "orders_mom_rate": "-0.029273"
+      },
+      {
+        "month": "2018-05-01",
+        "orders": 6749,
+        "unique_customers": 6693,
+        "item_sales_brl": "977544.69",
+        "source_orders": 6873,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "973534.09",
+        "previous_month_orders": 6798,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.004120",
+        "orders_mom_rate": "-0.007208"
+      },
+      {
+        "month": "2018-06-01",
+        "orders": 6099,
+        "unique_customers": 6061,
+        "item_sales_brl": "856077.86",
+        "source_orders": 6167,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "977544.69",
+        "previous_month_orders": 6749,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-0.124257",
+        "orders_mom_rate": "-0.096311"
+      },
+      {
+        "month": "2018-07-01",
+        "orders": 6159,
+        "unique_customers": 6100,
+        "item_sales_brl": "867953.46",
+        "source_orders": 6292,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "856077.86",
+        "previous_month_orders": 6099,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "0.013872",
+        "orders_mom_rate": "0.009838"
+      },
+      {
+        "month": "2018-08-01",
+        "orders": 6351,
+        "unique_customers": 6310,
+        "item_sales_brl": "838576.64",
+        "source_orders": 6512,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "867953.46",
+        "previous_month_orders": 6159,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-0.033846",
+        "orders_mom_rate": "0.031174"
+      },
+      {
+        "month": "2018-09-01",
+        "orders": 0,
+        "unique_customers": 0,
+        "item_sales_brl": "0",
+        "source_orders": 16,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "838576.64",
+        "previous_month_orders": 6351,
+        "calendar_comparison_allowed": true,
+        "item_sales_mom_rate": "-1.000000",
+        "orders_mom_rate": "-1.000000"
+      },
+      {
+        "month": "2018-10-01",
+        "orders": 0,
+        "unique_customers": 0,
+        "item_sales_brl": "0",
+        "source_orders": 4,
+        "full_month_in_request": true,
+        "within_observed_date_span": false,
+        "previous_month_item_sales_brl": "0",
+        "previous_month_orders": 0,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      }
+    ],
+    "top_categories": [
+      {
+        "category_key": "beleza_saude",
+        "product_category_name": "beleza_saude",
+        "items": 9465,
+        "orders": 8647,
+        "item_sales_brl": "1233131.72",
+        "freight_brl": "178957.81",
+        "average_item_price_brl": "130.28",
+        "sales_rank": 1,
+        "share_of_selected_item_sales": "0.093267"
+      },
+      {
+        "category_key": "relogios_presentes",
+        "product_category_name": "relogios_presentes",
+        "items": 5859,
+        "orders": 5495,
+        "item_sales_brl": "1166176.98",
+        "freight_brl": "98156.14",
+        "average_item_price_brl": "199.04",
+        "sales_rank": 2,
+        "share_of_selected_item_sales": "0.088203"
+      },
+      {
+        "category_key": "cama_mesa_banho",
+        "product_category_name": "cama_mesa_banho",
+        "items": 10953,
+        "orders": 9272,
+        "item_sales_brl": "1023434.76",
+        "freight_brl": "201774.50",
+        "average_item_price_brl": "93.44",
+        "sales_rank": 3,
+        "share_of_selected_item_sales": "0.077407"
+      },
+      {
+        "category_key": "esporte_lazer",
+        "product_category_name": "esporte_lazer",
+        "items": 8431,
+        "orders": 7530,
+        "item_sales_brl": "954852.55",
+        "freight_brl": "163404.36",
+        "average_item_price_brl": "113.25",
+        "sales_rank": 4,
+        "share_of_selected_item_sales": "0.072220"
+      },
+      {
+        "category_key": "informatica_acessorios",
+        "product_category_name": "informatica_acessorios",
+        "items": 7644,
+        "orders": 6530,
+        "item_sales_brl": "888724.61",
+        "freight_brl": "143999.16",
+        "average_item_price_brl": "116.26",
+        "sales_rank": 5,
+        "share_of_selected_item_sales": "0.067218"
+      },
+      {
+        "category_key": "moveis_decoracao",
+        "product_category_name": "moveis_decoracao",
+        "items": 8160,
+        "orders": 6307,
+        "item_sales_brl": "711927.69",
+        "freight_brl": "168402.23",
+        "average_item_price_brl": "87.25",
+        "sales_rank": 6,
+        "share_of_selected_item_sales": "0.053846"
+      },
+      {
+        "category_key": "utilidades_domesticas",
+        "product_category_name": "utilidades_domesticas",
+        "items": 6795,
+        "orders": 5743,
+        "item_sales_brl": "615628.69",
+        "freight_brl": "142763.56",
+        "average_item_price_brl": "90.60",
+        "sales_rank": 7,
+        "share_of_selected_item_sales": "0.046563"
+      },
+      {
+        "category_key": "cool_stuff",
+        "product_category_name": "cool_stuff",
+        "items": 3718,
+        "orders": 3559,
+        "item_sales_brl": "610204.10",
+        "freight_brl": "81476.79",
+        "average_item_price_brl": "164.12",
+        "sales_rank": 8,
+        "share_of_selected_item_sales": "0.046152"
+      },
+      {
+        "category_key": "automotivo",
+        "product_category_name": "automotivo",
+        "items": 4140,
+        "orders": 3810,
+        "item_sales_brl": "578966.65",
+        "freight_brl": "90488.10",
+        "average_item_price_brl": "139.85",
+        "sales_rank": 9,
+        "share_of_selected_item_sales": "0.043790"
+      },
+      {
+        "category_key": "brinquedos",
+        "product_category_name": "brinquedos",
+        "items": 4030,
+        "orders": 3804,
+        "item_sales_brl": "471286.48",
+        "freight_brl": "75774.58",
+        "average_item_price_brl": "116.94",
+        "sales_rank": 10,
+        "share_of_selected_item_sales": "0.035645"
+      }
+    ]
+  },
+  "filtered_olist": {
+    "parameters": {
+      "start_at": "2017-06-15T10:00:00",
+      "end_at": "2017-09-07T12:00:00",
+      "category": "cama_mesa_banho",
+      "state": "SP"
+    },
+    "sales": {
+      "orders": 523,
+      "unique_customers": 513,
+      "items": "601",
+      "item_sales_brl": "59843.10",
+      "freight_brl": "8647.87",
+      "average_order_value_brl": "114.42",
+      "orders_without_payment": 0
+    },
+    "customers": {
+      "active_customers": 513,
+      "repeat_within_period_customers": 10,
+      "repeat_within_period_rate": "0.019493",
+      "returning_from_before_period_customers": 4,
+      "returning_from_before_period_rate": "0.007797",
+      "new_to_marketplace_customers": 509,
+      "orders": "523",
+      "orders_per_customer": "1.0195",
+      "item_sales_brl": "59843.10",
+      "average_order_value_brl": "114.42"
+    }
+  },
+  "synthetic_fixture": {
+    "february": {
+      "orders": 3,
+      "unique_customers": 2,
+      "items": "4",
+      "item_sales_brl": "75.00",
+      "freight_brl": "3.00",
+      "average_order_value_brl": "25.00",
+      "orders_without_payment": 0
+    },
+    "customers": {
+      "active_customers": 2,
+      "repeat_within_period_customers": 1,
+      "repeat_within_period_rate": "0.500000",
+      "returning_from_before_period_customers": 1,
+      "returning_from_before_period_rate": "0.500000",
+      "new_to_marketplace_customers": 1,
+      "orders": "3",
+      "orders_per_customer": "1.5000",
+      "item_sales_brl": "75.00",
+      "average_order_value_brl": "25.00"
+    },
+    "categories": [
+      {
+        "category_key": "beta",
+        "product_category_name": "beta",
+        "items": 2,
+        "orders": 2,
+        "item_sales_brl": "45.00",
+        "freight_brl": "2.00",
+        "average_item_price_brl": "22.50",
+        "sales_rank": 1,
+        "share_of_selected_item_sales": "0.600000"
+      },
+      {
+        "category_key": "alpha",
+        "product_category_name": "alpha",
+        "items": 2,
+        "orders": 2,
+        "item_sales_brl": "30.00",
+        "freight_brl": "1.00",
+        "average_item_price_brl": "15.00",
+        "sales_rank": 2,
+        "share_of_selected_item_sales": "0.400000"
+      }
+    ],
+    "delivery": {
+      "orders": 7,
+      "duration_observed_orders": 5,
+      "missing_delivery_date_orders": 1,
+      "invalid_delivery_date_orders": 1,
+      "average_delivery_days": "5.250",
+      "median_delivery_days": "5.250",
+      "lateness_observed_orders": 5,
+      "late_orders": 1,
+      "late_delivery_rate": "0.200000",
+      "reviewed_orders": 1,
+      "review_coverage_rate": "0.142857",
+      "average_latest_review_score": "5.000"
+    },
+    "monthly": [
+      {
+        "month": "2018-01-01",
+        "orders": 3,
+        "unique_customers": 3,
+        "item_sales_brl": "15.00",
+        "source_orders": 5,
+        "full_month_in_request": true,
+        "within_observed_date_span": false,
+        "previous_month_item_sales_brl": null,
+        "previous_month_orders": null,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2018-02-01",
+        "orders": 3,
+        "unique_customers": 2,
+        "item_sales_brl": "75.00",
+        "source_orders": 3,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "15.00",
+        "previous_month_orders": 3,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2018-03-01",
+        "orders": 0,
+        "unique_customers": 0,
+        "item_sales_brl": "0",
+        "source_orders": 0,
+        "full_month_in_request": true,
+        "within_observed_date_span": true,
+        "previous_month_item_sales_brl": "75.00",
+        "previous_month_orders": 3,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      },
+      {
+        "month": "2018-04-01",
+        "orders": 1,
+        "unique_customers": 1,
+        "item_sales_brl": "12.00",
+        "source_orders": 1,
+        "full_month_in_request": true,
+        "within_observed_date_span": false,
+        "previous_month_item_sales_brl": "0",
+        "previous_month_orders": 0,
+        "calendar_comparison_allowed": false,
+        "item_sales_mom_rate": null,
+        "orders_mom_rate": null
+      }
+    ]
+  },
+  "artifacts_sha256": {
+    "analytics/analyze.sql": "cc240a32edbed72cbf2130665f327ae54295a68823fb2d20641719edb072c693",
+    "analytics/checks.sql": "39a421f1d6bc2002e5b367bf5af55c7d0a01bc45d0dedd57213f9a1bd498efb9",
+    "analytics/customers.sql": "5950b2c8764620dea8fc698a2f47d2c98cb7132fc8c4f41954908a3b48028cf0",
+    "analytics/dashboard.sql": "b0428335156538d372ffe0df40b9c6e842bddf78e32e457cf294fcdb7791b084",
+    "analytics/delivery.sql": "430815f6378662ac80b872d2bc4ea18e8c7e335c64302bfaa0de876bf78e38dd",
+    "analytics/products.sql": "f5b65bd5f49b474c742cbae1cb069f1bcdcc56f85d968c66a72862f4e70b7d4f",
+    "analytics/sales.sql": "0deff2aaa0f8bd1c22b13f6cf0b10592a42a10d6818e675626c98b5ecdfb0897",
+    "analytics/views.sql": "4eb0436b5145e7de8cf81bfb72f16f64cdd51184ed747884edd40c236a36272f",
+    "analytics/__init__.py": "1a3e67e3b9470219ed4e660850e7796a64bdd7e61327fbfe44b09b5a799685e3",
+    "analytics/queries.py": "06832e12732e2b6f177c10a75ac618f2805b82f30e81778584d22898c45e0088",
+    "analytics/run_query.py": "27e83f8ea6a2f72c0055aaa264362153d01ce904a8ffae9b7d8557a7235fd278",
+    "database/schema.sql": "cc66bf10f04814c8f40dbe05ec69451b315011ad0be6c2db6604119c0af3f0f3",
+    "scripts/verify_analytics.py": "f595ad563a66966f364f2bd93c4db310f4f6aca031f4df875376703644969d8a",
+    "tests/analytics_fixtures.py": "6b6d998ceb34d11ab070de5156e3462e72672bbf10f42b760503ee1b923e4336"
+  },
+  "completed_at_utc": "2026-12-26T22:49:46.175675+00:00"
+}

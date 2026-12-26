@@ -1,0 +1,3722 @@
+{
+  "generated_at_utc": "2026-12-26T22:54:23.118260+00:00",
+  "source_extracted_at_utc": "2026-12-26T22:53:52.327725+00:00",
+  "config": {
+    "stable_start": "2017-02-01",
+    "stable_end_exclusive": "2018-08-01",
+    "cohort_start": "2017-02-01",
+    "observation_end_exclusive": "2018-08-01",
+    "repeat_window_days": 90,
+    "sensitivity_window_days": 120,
+    "minimum_category_customers": 1000,
+    "confidence_level": 0.95,
+    "comparison_months": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "comparison_years": [
+      2017,
+      2018
+    ]
+  },
+  "quality": {
+    "source_orders": 99441,
+    "unique_order_ids": 99441,
+    "completed_orders": 96478,
+    "completed_people": 93358,
+    "missing_delivery_date": 8,
+    "invalid_delivery_date": 0,
+    "missing_latest_review": 646,
+    "orders_with_multiple_reviews": 547,
+    "completed_latest_review_before_receipt": 4653,
+    "completed_unknown_category": 1361,
+    "completed_multi_category_orders": 780,
+    "original_controls": {
+      "orders": 96478,
+      "people": 93358,
+      "items": 110197,
+      "item_sales_brl": "13221498.11"
+    }
+  },
+  "delivery": {
+    "funnel": {
+      "stable_completed_orders": 89110,
+      "missing_or_invalid_necessary_dates": 8,
+      "missing_review_among_valid_dates": 613,
+      "analyzed_orders": 88489,
+      "analyzed_people": 85692,
+      "multiple_review_orders": 515,
+      "latest_review_before_receipt": 4448,
+      "after_receipt_orders": 84041,
+      "scope_start": "2017-02-01",
+      "scope_end_exclusive": "2018-08-01"
+    },
+    "groups": [
+      {
+        "delivery": "Вовремя",
+        "late": 0,
+        "orders": 82517,
+        "people": 79995,
+        "mean_score": 4.283880897269653,
+        "low_scores": 7733,
+        "low_score_rate": 0.0937140225650472,
+        "low_ci_low": 0.09174445754347889,
+        "low_ci_high": 0.09572141393021914,
+        "mean_delivery_days": 11.23026051968977,
+        "median_delivery_days": 10.035717592592592,
+        "before_receipt_reviews": 174
+      },
+      {
+        "delivery": "С опозданием",
+        "late": 1,
+        "orders": 5972,
+        "people": 5937,
+        "mean_score": 2.2250502344273277,
+        "low_scores": 3802,
+        "low_score_rate": 0.6366376423308774,
+        "low_ci_low": 0.6243549718357841,
+        "low_ci_high": 0.6487446428789054,
+        "mean_delivery_days": 35.05567341071606,
+        "median_delivery_days": 32.09027777777778,
+        "before_receipt_reviews": 4274
+      }
+    ],
+    "models": [
+      {
+        "estimate": -2.058830662841534,
+        "se": 0.02056520006819637,
+        "ci_low": -2.09913771431006,
+        "ci_high": -2.0185236113730083,
+        "p_value": 0.0,
+        "n": 88489,
+        "model": "raw",
+        "formula": "score ~ late",
+        "clusters": 85692,
+        "late_orders": 5972,
+        "on_time_orders": 82517,
+        "duration_estimate": null,
+        "duration_ci_low": null,
+        "duration_ci_high": null
+      },
+      {
+        "estimate": -2.004030930860326,
+        "se": 0.021112904572343136,
+        "ci_low": -2.0454114634311495,
+        "ci_high": -1.9626503982895023,
+        "p_value": 0.0,
+        "n": 88489,
+        "model": "adjusted",
+        "formula": "score ~ late + log_sales + log_items + category_count + C(customer_state) + C(primary_category) + C(month)",
+        "clusters": 85692,
+        "late_orders": 5972,
+        "on_time_orders": 82517,
+        "duration_estimate": null,
+        "duration_ci_low": null,
+        "duration_ci_high": null
+      },
+      {
+        "estimate": -0.559324969303987,
+        "se": 0.03423266637503764,
+        "ci_low": -0.6264197624938361,
+        "ci_high": -0.4922301761141379,
+        "p_value": 5.216449602179854e-60,
+        "n": 84041,
+        "model": "after_receipt",
+        "formula": "score ~ late + log_sales + log_items + category_count + C(customer_state) + C(primary_category) + C(month)",
+        "clusters": 81563,
+        "late_orders": 1698,
+        "on_time_orders": 82343,
+        "duration_estimate": null,
+        "duration_ci_low": null,
+        "duration_ci_high": null
+      },
+      {
+        "estimate": -1.5536561998284122,
+        "se": 0.02985765681696316,
+        "ci_low": -1.6121761318524168,
+        "ci_high": -1.4951362678044076,
+        "p_value": 0.0,
+        "n": 88489,
+        "model": "with_duration",
+        "formula": "score ~ late + delivery_days + log_sales + log_items + category_count + C(customer_state) + C(primary_category) + C(month)",
+        "clusters": 85692,
+        "late_orders": 5972,
+        "on_time_orders": 82517,
+        "duration_estimate": -0.02096219908374427,
+        "duration_ci_low": -0.02309154803284708,
+        "duration_ci_high": -0.01883285013464146
+      }
+    ],
+    "review_coverage": [
+      {
+        "late": false,
+        "orders": 82986,
+        "reviewed": 82517,
+        "review_rate": 0.9943484443159087
+      },
+      {
+        "late": true,
+        "orders": 6116,
+        "reviewed": 5972,
+        "review_rate": 0.9764551994767822
+      }
+    ],
+    "duration_bands": [
+      {
+        "duration_band": "0–<7",
+        "late": 0,
+        "orders": 22631,
+        "mean_score": 4.4132384781936285,
+        "low_score_rate": 0.07573682117449516
+      },
+      {
+        "duration_band": "0–<7",
+        "late": 1,
+        "orders": 7,
+        "mean_score": 3.857142857142857,
+        "low_score_rate": 0.14285714285714285
+      },
+      {
+        "duration_band": "7–<14",
+        "late": 0,
+        "orders": 36684,
+        "mean_score": 4.3189673972304,
+        "low_score_rate": 0.08794024642896085
+      },
+      {
+        "duration_band": "7–<14",
+        "late": 1,
+        "orders": 114,
+        "mean_score": 3.6578947368421053,
+        "low_score_rate": 0.21929824561403508
+      },
+      {
+        "duration_band": "14–<21",
+        "late": 0,
+        "orders": 16529,
+        "mean_score": 4.176235706939319,
+        "low_score_rate": 0.10696351866416601
+      },
+      {
+        "duration_band": "14–<21",
+        "late": 1,
+        "orders": 440,
+        "mean_score": 2.9954545454545456,
+        "low_score_rate": 0.4090909090909091
+      },
+      {
+        "duration_band": "21–<30",
+        "late": 0,
+        "orders": 5767,
+        "mean_score": 3.956823305011271,
+        "low_score_rate": 0.14426911739205825
+      },
+      {
+        "duration_band": "21–<30",
+        "late": 1,
+        "orders": 1970,
+        "mean_score": 2.5964467005076144,
+        "low_score_rate": 0.5274111675126903
+      },
+      {
+        "duration_band": "30+",
+        "late": 0,
+        "orders": 906,
+        "mean_score": 3.677704194260486,
+        "low_score_rate": 0.2130242825607064
+      },
+      {
+        "duration_band": "30+",
+        "late": 1,
+        "orders": 3441,
+        "mean_score": 1.8631211857018308,
+        "low_score_rate": 0.7430979366463237
+      }
+    ],
+    "after_receipt_groups": [
+      {
+        "late": 0,
+        "orders": 82343,
+        "mean_score": 4.28449291378745
+      },
+      {
+        "late": 1,
+        "orders": 1698,
+        "mean_score": 3.691401648998822
+      }
+    ]
+  },
+  "retention": {
+    "funnel": {
+      "observed_people": 93358,
+      "first_purchase_before_start": 981,
+      "insufficient_90_day_followup_after_start": 23952,
+      "eligible_people": 68425,
+      "repeaters_90": 1596,
+      "rate_90": 0.023324808184143224,
+      "rate_ci_low": 0.02222038139441853,
+      "rate_ci_high": 0.024482754164933257,
+      "first_index_at": "2017-02-01T08:42:43",
+      "last_index_at": "2018-05-02T23:54:28",
+      "after_day0_repeaters": 896,
+      "after_day0_rate": 0.01309462915601023,
+      "same_category_repeaters": 928,
+      "same_category_rate": 0.013562294483010596,
+      "major_categories": 20,
+      "major_category_people": 60430,
+      "people_in_first_orders_with_multiple_categories": 495
+    },
+    "category_rates": [
+      {
+        "category": "cama_mesa_banho",
+        "customers": 6570,
+        "repeaters_90": 267,
+        "rate_90": 0.040639269406392696,
+        "ci_low": 0.03612703683264924,
+        "ci_high": 0.04568836169647493,
+        "after_day0_repeaters": 129,
+        "after_ci_low": 0.016549823248592412,
+        "after_ci_high": 0.023280991117847576,
+        "after_day0_rate": 0.019634703196347032,
+        "same_category_repeaters": 179,
+        "same_category_rate": 0.027245053272450533
+      },
+      {
+        "category": "esporte_lazer",
+        "customers": 5579,
+        "repeaters_90": 161,
+        "rate_90": 0.028858218318695106,
+        "ci_low": 0.02477911850372759,
+        "ci_high": 0.03358568752275844,
+        "after_day0_repeaters": 89,
+        "after_ci_low": 0.012982323143860426,
+        "after_ci_high": 0.019589165794517173,
+        "after_day0_rate": 0.01595267969170102,
+        "same_category_repeaters": 114,
+        "same_category_rate": 0.020433769492740634
+      },
+      {
+        "category": "beleza_saude",
+        "customers": 5496,
+        "repeaters_90": 130,
+        "rate_90": 0.023653566229985445,
+        "ci_low": 0.019956247413056818,
+        "ci_high": 0.028016309759030907,
+        "after_day0_repeaters": 70,
+        "after_ci_low": 0.010093824923277064,
+        "after_ci_high": 0.016059921488812672,
+        "after_day0_rate": 0.012736535662299854,
+        "same_category_repeaters": 95,
+        "same_category_rate": 0.017285298398835518
+      },
+      {
+        "category": "informatica_acessorios",
+        "customers": 4841,
+        "repeaters_90": 112,
+        "rate_90": 0.023135715761206363,
+        "ci_low": 0.019263785936081156,
+        "ci_high": 0.027763853824117328,
+        "after_day0_repeaters": 42,
+        "after_ci_low": 0.0064251654818847734,
+        "after_ci_high": 0.011705759867750102,
+        "after_day0_rate": 0.008675893410452386,
+        "same_category_repeaters": 90,
+        "same_category_rate": 0.018591200165255114
+      },
+      {
+        "category": "moveis_decoracao",
+        "customers": 4414,
+        "repeaters_90": 160,
+        "rate_90": 0.03624830086089714,
+        "ci_low": 0.031125320994146957,
+        "ci_high": 0.04217777551559987,
+        "after_day0_repeaters": 71,
+        "after_ci_low": 0.012772509743951003,
+        "after_ci_high": 0.02023941704882831,
+        "after_day0_rate": 0.016085183507023107,
+        "same_category_repeaters": 87,
+        "same_category_rate": 0.01971001359311282
+      },
+      {
+        "category": "utilidades_domesticas",
+        "customers": 3624,
+        "repeaters_90": 64,
+        "rate_90": 0.017660044150110375,
+        "ci_low": 0.013854475621189799,
+        "ci_high": 0.022487095618131107,
+        "after_day0_repeaters": 35,
+        "after_ci_low": 0.00695256164870383,
+        "after_ci_high": 0.013401541378912443,
+        "after_day0_rate": 0.009657836644591612,
+        "same_category_repeaters": 29,
+        "same_category_rate": 0.008002207505518763
+      },
+      {
+        "category": "relogios_presentes",
+        "customers": 3516,
+        "repeaters_90": 60,
+        "rate_90": 0.017064846416382253,
+        "ci_low": 0.013280982496924644,
+        "ci_high": 0.021902834805513346,
+        "after_day0_repeaters": 47,
+        "after_ci_low": 0.010067642559561942,
+        "after_ci_high": 0.017729478408913563,
+        "after_day0_rate": 0.013367463026166098,
+        "same_category_repeaters": 33,
+        "same_category_rate": 0.00938566552901024
+      },
+      {
+        "category": "telefonia",
+        "customers": 3124,
+        "repeaters_90": 49,
+        "rate_90": 0.015685019206145966,
+        "ci_low": 0.011884923484421106,
+        "ci_high": 0.02067473791833168,
+        "after_day0_repeaters": 39,
+        "after_ci_low": 0.009145822006937507,
+        "after_ci_high": 0.017019653416983506,
+        "after_day0_rate": 0.012483994878361075,
+        "same_category_repeaters": 29,
+        "same_category_rate": 0.009282970550576185
+      },
+      {
+        "category": "brinquedos",
+        "customers": 2969,
+        "repeaters_90": 52,
+        "rate_90": 0.017514314584035028,
+        "ci_low": 0.013381300995235202,
+        "ci_high": 0.02289424895066541,
+        "after_day0_repeaters": 36,
+        "after_ci_low": 0.008771303016962842,
+        "after_ci_high": 0.016740134397792508,
+        "after_day0_rate": 0.01212529471202425,
+        "same_category_repeaters": 25,
+        "same_category_rate": 0.008420343550016841
+      },
+      {
+        "category": "cool_stuff",
+        "customers": 2969,
+        "repeaters_90": 26,
+        "rate_90": 0.008757157292017514,
+        "ci_low": 0.005983164470483566,
+        "ci_high": 0.012800702612305993,
+        "after_day0_repeaters": 16,
+        "after_ci_low": 0.003319908233081462,
+        "after_ci_high": 0.008736388517742307,
+        "after_day0_rate": 0.005389019872010778,
+        "same_category_repeaters": 7,
+        "same_category_rate": 0.0023576961940047153
+      },
+      {
+        "category": "ferramentas_jardim",
+        "customers": 2699,
+        "repeaters_90": 47,
+        "rate_90": 0.017413856984068173,
+        "ci_low": 0.013120866802306543,
+        "ci_high": 0.023078614488536313,
+        "after_day0_repeaters": 34,
+        "after_ci_low": 0.009028720551241067,
+        "after_ci_high": 0.01755125460277335,
+        "after_day0_rate": 0.012597258243793997,
+        "same_category_repeaters": 17,
+        "same_category_rate": 0.006298629121896999
+      },
+      {
+        "category": "automotivo",
+        "customers": 2497,
+        "repeaters_90": 41,
+        "rate_90": 0.016419703644373247,
+        "ci_low": 0.01212670417862955,
+        "ci_high": 0.022198326109845366,
+        "after_day0_repeaters": 29,
+        "after_ci_low": 0.008098525967865026,
+        "after_ci_high": 0.016629734435277963,
+        "after_day0_rate": 0.011613936724068883,
+        "same_category_repeaters": 25,
+        "same_category_rate": 0.010012014417300761
+      },
+      {
+        "category": "perfumaria",
+        "customers": 2263,
+        "repeaters_90": 40,
+        "rate_90": 0.017675651789659744,
+        "ci_low": 0.013007365866321941,
+        "ci_high": 0.02397866087782979,
+        "after_day0_repeaters": 26,
+        "after_ci_low": 0.00785254374110987,
+        "after_ci_high": 0.01678149434011756,
+        "after_day0_rate": 0.011489173663278833,
+        "same_category_repeaters": 23,
+        "same_category_rate": 0.010163499779054353
+      },
+      {
+        "category": "bebes",
+        "customers": 1869,
+        "repeaters_90": 33,
+        "rate_90": 0.01765650080256822,
+        "ci_low": 0.012599755163071378,
+        "ci_high": 0.024691953909127637,
+        "after_day0_repeaters": 24,
+        "after_ci_low": 0.008644255471207497,
+        "after_ci_high": 0.01903638913249434,
+        "after_day0_rate": 0.012841091492776886,
+        "same_category_repeaters": 17,
+        "same_category_rate": 0.00909577314071696
+      },
+      {
+        "category": "eletronicos",
+        "customers": 1821,
+        "repeaters_90": 22,
+        "rate_90": 0.012081274025260845,
+        "ci_low": 0.007991757953302219,
+        "ci_high": 0.018225017531189304,
+        "after_day0_repeaters": 16,
+        "after_ci_low": 0.005415560418819997,
+        "after_ci_high": 0.014225301337935963,
+        "after_day0_rate": 0.008786381109280615,
+        "same_category_repeaters": 7,
+        "same_category_rate": 0.003844041735310269
+      },
+      {
+        "category": "papelaria",
+        "customers": 1620,
+        "repeaters_90": 23,
+        "rate_90": 0.014197530864197531,
+        "ci_low": 0.009479027116326874,
+        "ci_high": 0.02121452276808808,
+        "after_day0_repeaters": 14,
+        "after_ci_low": 0.005154797193347001,
+        "after_ci_high": 0.014453926704993916,
+        "after_day0_rate": 0.008641975308641974,
+        "same_category_repeaters": 10,
+        "same_category_rate": 0.006172839506172839
+      },
+      {
+        "category": "fashion_bolsas_e_acessorios",
+        "customers": 1310,
+        "repeaters_90": 55,
+        "rate_90": 0.04198473282442748,
+        "ci_low": 0.03239704788134576,
+        "ci_high": 0.05425074212132197,
+        "after_day0_repeaters": 31,
+        "after_ci_low": 0.016720639597030455,
+        "after_ci_high": 0.03339306200574398,
+        "after_day0_rate": 0.02366412213740458,
+        "same_category_repeaters": 36,
+        "same_category_rate": 0.02748091603053435
+      },
+      {
+        "category": "__unknown__",
+        "customers": 1192,
+        "repeaters_90": 22,
+        "rate_90": 0.018456375838926176,
+        "ci_low": 0.012219502213792591,
+        "ci_high": 0.027787020781215508,
+        "after_day0_repeaters": 14,
+        "after_ci_low": 0.007008983399599041,
+        "after_ci_high": 0.01961783956746492,
+        "after_day0_rate": 0.01174496644295302,
+        "same_category_repeaters": 6,
+        "same_category_rate": 0.0050335570469798654
+      },
+      {
+        "category": "pet_shop",
+        "customers": 1057,
+        "repeaters_90": 23,
+        "rate_90": 0.021759697256385997,
+        "ci_low": 0.014542760286441898,
+        "ci_high": 0.032440187454025736,
+        "after_day0_repeaters": 18,
+        "after_ci_low": 0.010798623741330426,
+        "after_ci_high": 0.02675784474830109,
+        "after_day0_rate": 0.017029328287606435,
+        "same_category_repeaters": 11,
+        "same_category_rate": 0.010406811731315043
+      },
+      {
+        "category": "moveis_escritorio",
+        "customers": 1000,
+        "repeaters_90": 15,
+        "rate_90": 0.015,
+        "ci_low": 0.009110978804081668,
+        "ci_high": 0.024600976926906798,
+        "after_day0_repeaters": 8,
+        "after_ci_low": 0.004059195818806103,
+        "after_ci_high": 0.015706334530980144,
+        "after_day0_rate": 0.008,
+        "same_category_repeaters": 7,
+        "same_category_rate": 0.007
+      },
+      {
+        "category": "malas_acessorios",
+        "customers": 800,
+        "repeaters_90": 10,
+        "rate_90": 0.0125,
+        "ci_low": 0.006803696588795503,
+        "ci_high": 0.022855707711738636,
+        "after_day0_repeaters": 8,
+        "after_ci_low": 0.005075687871617385,
+        "after_ci_high": 0.01960761080994513,
+        "after_day0_rate": 0.01,
+        "same_category_repeaters": 5,
+        "same_category_rate": 0.00625
+      },
+      {
+        "category": "consoles_games",
+        "customers": 795,
+        "repeaters_90": 10,
+        "rate_90": 0.012578616352201259,
+        "ci_low": 0.00684657435524018,
+        "ci_high": 0.0229984700618217,
+        "after_day0_repeaters": 8,
+        "after_ci_low": 0.005107664057112445,
+        "after_ci_high": 0.01973012897629556,
+        "after_day0_rate": 0.010062893081761006,
+        "same_category_repeaters": 4,
+        "same_category_rate": 0.005031446540880503
+      },
+      {
+        "category": "eletroportateis",
+        "customers": 453,
+        "repeaters_90": 10,
+        "rate_90": 0.02207505518763797,
+        "ci_low": 0.012034071401650326,
+        "ci_high": 0.04015352751338526,
+        "after_day0_repeaters": 6,
+        "after_ci_low": 0.0060840754083072365,
+        "after_ci_high": 0.02859197799014701,
+        "after_day0_rate": 0.013245033112582781,
+        "same_category_repeaters": 3,
+        "same_category_rate": 0.006622516556291391
+      },
+      {
+        "category": "eletrodomesticos",
+        "customers": 435,
+        "repeaters_90": 35,
+        "rate_90": 0.08045977011494253,
+        "ci_low": 0.05841975028940159,
+        "ci_high": 0.10984479567927123,
+        "after_day0_repeaters": 6,
+        "after_ci_low": 0.006336426285048536,
+        "after_ci_high": 0.029761937947139414,
+        "after_day0_rate": 0.013793103448275862,
+        "same_category_repeaters": 30,
+        "same_category_rate": 0.06896551724137931
+      },
+      {
+        "category": "instrumentos_musicais",
+        "customers": 426,
+        "repeaters_90": 7,
+        "rate_90": 0.01643192488262911,
+        "ci_low": 0.007981922415855195,
+        "ci_high": 0.033525145956850536,
+        "after_day0_repeaters": 6,
+        "after_ci_low": 0.006470618151530817,
+        "after_ci_high": 0.030383571912304546,
+        "after_day0_rate": 0.014084507042253521,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.004694835680751174
+      },
+      {
+        "category": "livros_interesse_geral",
+        "customers": 354,
+        "repeaters_90": 4,
+        "rate_90": 0.011299435028248588,
+        "ci_low": 0.004402661443988843,
+        "ci_high": 0.028688693760405178,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.0015507260903915385,
+        "after_ci_high": 0.020362494492087962,
+        "after_day0_rate": 0.005649717514124294,
+        "same_category_repeaters": 3,
+        "same_category_rate": 0.00847457627118644
+      },
+      {
+        "category": "construcao_ferramentas_construcao",
+        "customers": 311,
+        "repeaters_90": 7,
+        "rate_90": 0.022508038585209004,
+        "ci_low": 0.010944754700205804,
+        "ci_high": 0.045723318454845376,
+        "after_day0_repeaters": 5,
+        "after_ci_low": 0.006886252787746997,
+        "after_ci_high": 0.03707701327174931,
+        "after_day0_rate": 0.01607717041800643,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.006430868167202572
+      },
+      {
+        "category": "casa_conforto",
+        "customers": 279,
+        "repeaters_90": 12,
+        "rate_90": 0.043010752688172046,
+        "ci_low": 0.024772479939703093,
+        "ci_high": 0.07366237800785147,
+        "after_day0_repeaters": 7,
+        "after_ci_low": 0.01220544542559212,
+        "after_ci_high": 0.05087391675519987,
+        "after_day0_rate": 0.025089605734767026,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.0035842293906810036
+      },
+      {
+        "category": "moveis_sala",
+        "customers": 267,
+        "repeaters_90": 9,
+        "rate_90": 0.033707865168539325,
+        "ci_low": 0.017833323331237844,
+        "ci_high": 0.06280964364950747,
+        "after_day0_repeaters": 5,
+        "after_ci_low": 0.008024748380095433,
+        "after_ci_high": 0.04308064324260153,
+        "after_day0_rate": 0.018726591760299626,
+        "same_category_repeaters": 5,
+        "same_category_rate": 0.018726591760299626
+      },
+      {
+        "category": "audio",
+        "customers": 257,
+        "repeaters_90": 4,
+        "rate_90": 0.01556420233463035,
+        "ci_low": 0.006068827889100081,
+        "ci_high": 0.03932832206639876,
+        "after_day0_repeaters": 3,
+        "after_ci_low": 0.003977718469482005,
+        "after_ci_high": 0.033751938714575054,
+        "after_day0_rate": 0.011673151750972763,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.0038910505836575876
+      },
+      {
+        "category": "casa_construcao",
+        "customers": 254,
+        "repeaters_90": 6,
+        "rate_90": 0.023622047244094488,
+        "ci_low": 0.010870134188739784,
+        "ci_high": 0.05056862315132962,
+        "after_day0_repeaters": 5,
+        "after_ci_low": 0.008436866116009151,
+        "after_ci_high": 0.045245186739267446,
+        "after_day0_rate": 0.01968503937007874,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "market_place",
+        "customers": 223,
+        "repeaters_90": 5,
+        "rate_90": 0.02242152466367713,
+        "ci_low": 0.009614270737360486,
+        "ci_high": 0.05140393507322306,
+        "after_day0_repeaters": 4,
+        "after_ci_low": 0.006996988201036544,
+        "after_ci_high": 0.04520448714767455,
+        "after_day0_rate": 0.017937219730941704,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.004484304932735426
+      },
+      {
+        "category": "alimentos",
+        "customers": 209,
+        "repeaters_90": 5,
+        "rate_90": 0.023923444976076555,
+        "ci_low": 0.010260967614128726,
+        "ci_high": 0.05477081189624715,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.002628203347104105,
+        "after_ci_high": 0.034213579565594655,
+        "after_day0_rate": 0.009569377990430622,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.004784688995215311
+      },
+      {
+        "category": "fashion_calcados",
+        "customers": 202,
+        "repeaters_90": 6,
+        "rate_90": 0.0297029702970297,
+        "ci_low": 0.013682774959062366,
+        "ci_high": 0.0632767399581605,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.002719421234626599,
+        "after_ci_high": 0.03537523115279512,
+        "after_day0_rate": 0.009900990099009901,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.0049504950495049506
+      },
+      {
+        "category": "climatizacao",
+        "customers": 176,
+        "repeaters_90": 8,
+        "rate_90": 0.045454545454545456,
+        "ci_low": 0.02320977688004896,
+        "ci_high": 0.08711772463603079,
+        "after_day0_repeaters": 5,
+        "after_ci_low": 0.012194421568362587,
+        "after_ci_high": 0.06477036125457016,
+        "after_day0_rate": 0.028409090909090908,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.011363636363636364
+      },
+      {
+        "category": "bebidas",
+        "customers": 174,
+        "repeaters_90": 6,
+        "rate_90": 0.034482758620689655,
+        "ci_low": 0.01589778684202911,
+        "ci_high": 0.07317851137179757,
+        "after_day0_repeaters": 6,
+        "after_ci_low": 0.01589778684202911,
+        "after_ci_high": 0.07317851137179757,
+        "after_day0_rate": 0.034482758620689655,
+        "same_category_repeaters": 4,
+        "same_category_rate": 0.022988505747126436
+      },
+      {
+        "category": "moveis_cozinha_area_de_servico_jantar_e_jardim",
+        "customers": 165,
+        "repeaters_90": 3,
+        "rate_90": 0.01818181818181818,
+        "ci_low": 0.0062024105495363455,
+        "ci_high": 0.05208575451035889,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.0033303919097924517,
+        "after_ci_high": 0.04311234126406374,
+        "after_day0_rate": 0.012121212121212121,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "alimentos_bebidas",
+        "customers": 159,
+        "repeaters_90": 4,
+        "rate_90": 0.025157232704402517,
+        "ci_low": 0.009825669523813543,
+        "ci_high": 0.0628920456480509,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.001111081403321116,
+        "after_ci_high": 0.03476098006676309,
+        "after_day0_rate": 0.006289308176100629,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.012578616352201259
+      },
+      {
+        "category": "industria_comercio_e_negocios",
+        "customers": 149,
+        "repeaters_90": 4,
+        "rate_90": 0.026845637583892617,
+        "ci_low": 0.010488186096238764,
+        "ci_high": 0.06698725094853536,
+        "after_day0_repeaters": 3,
+        "after_ci_low": 0.006870711186412477,
+        "after_ci_high": 0.057519271064670495,
+        "after_day0_rate": 0.020134228187919462,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.013422818791946308
+      },
+      {
+        "category": "pcs",
+        "customers": 141,
+        "repeaters_90": 1,
+        "rate_90": 0.0070921985815602835,
+        "ci_low": 0.0012530461940498637,
+        "ci_high": 0.03907697304391938,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.026521818075925647,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.0070921985815602835
+      },
+      {
+        "category": "telefonia_fixa",
+        "customers": 141,
+        "repeaters_90": 2,
+        "rate_90": 0.014184397163120567,
+        "ci_low": 0.003898531492744873,
+        "ci_high": 0.05023968890726799,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.003898531492744873,
+        "after_ci_high": 0.05023968890726799,
+        "after_day0_rate": 0.014184397163120567,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "eletrodomesticos_2",
+        "customers": 139,
+        "repeaters_90": 3,
+        "rate_90": 0.02158273381294964,
+        "ci_low": 0.007366814443784942,
+        "ci_high": 0.06153096146767435,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.003954752436952022,
+        "after_ci_high": 0.050941486270168326,
+        "after_day0_rate": 0.014388489208633094,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.007194244604316547
+      },
+      {
+        "category": "construcao_ferramentas_jardim",
+        "customers": 123,
+        "repeaters_90": 4,
+        "rate_90": 0.032520325203252036,
+        "ci_low": 0.012717758499415699,
+        "ci_high": 0.08063861670148349,
+        "after_day0_repeaters": 3,
+        "after_ci_low": 0.008329064364133588,
+        "after_ci_high": 0.06925959562286821,
+        "after_day0_rate": 0.024390243902439025,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.016260162601626018
+      },
+      {
+        "category": "livros_tecnicos",
+        "customers": 123,
+        "repeaters_90": 1,
+        "rate_90": 0.008130081300813009,
+        "ci_low": 0.001436603549876729,
+        "ci_high": 0.04461662600933025,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.030285514345309572,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "agro_industria_e_comercio",
+        "customers": 115,
+        "repeaters_90": 2,
+        "rate_90": 0.017391304347826087,
+        "ci_low": 0.004782352362605557,
+        "ci_high": 0.06120016668847053,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.004782352362605557,
+        "after_ci_high": 0.06120016668847053,
+        "after_day0_rate": 0.017391304347826087,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.008695652173913044
+      },
+      {
+        "category": "fashion_underwear_e_moda_praia",
+        "customers": 103,
+        "repeaters_90": 2,
+        "rate_90": 0.019417475728155338,
+        "ci_low": 0.0053412252741783794,
+        "ci_high": 0.06805218312034753,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.0053412252741783794,
+        "after_ci_high": 0.06805218312034753,
+        "after_day0_rate": 0.019417475728155338,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "artes",
+        "customers": 96,
+        "repeaters_90": 4,
+        "rate_90": 0.041666666666666664,
+        "ci_low": 0.01632070753628833,
+        "ci_high": 0.10228191466658104,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.005731969852430421,
+        "after_ci_high": 0.07280713517784211,
+        "after_day0_rate": 0.020833333333333332,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "artigos_de_natal",
+        "customers": 94,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": -3.469446951953614e-18,
+        "ci_high": 0.03926207629154474,
+        "after_day0_repeaters": 0,
+        "after_ci_low": -3.469446951953614e-18,
+        "after_ci_high": 0.03926207629154474,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "construcao_ferramentas_seguranca",
+        "customers": 85,
+        "repeaters_90": 1,
+        "rate_90": 0.011764705882352941,
+        "ci_low": 0.002079787134664092,
+        "ci_high": 0.06367170882493911,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.002079787134664092,
+        "after_ci_high": 0.06367170882493911,
+        "after_day0_rate": 0.011764705882352941,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "fashion_roupa_masculina",
+        "customers": 85,
+        "repeaters_90": 4,
+        "rate_90": 0.047058823529411764,
+        "ci_low": 0.018450260833070706,
+        "ci_high": 0.1148372715631877,
+        "after_day0_repeaters": 2,
+        "after_ci_low": 0.006476511225947848,
+        "after_ci_high": 0.0817869968792071,
+        "after_day0_rate": 0.023529411764705882,
+        "same_category_repeaters": 2,
+        "same_category_rate": 0.023529411764705882
+      },
+      {
+        "category": "sinalizacao_e_seguranca",
+        "customers": 79,
+        "repeaters_90": 1,
+        "rate_90": 0.012658227848101266,
+        "ci_low": 0.0022379938550498787,
+        "ci_high": 0.06827571876965954,
+        "after_day0_repeaters": 0,
+        "after_ci_low": -3.469446951953614e-18,
+        "after_ci_high": 0.04637121165392266,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.012658227848101266
+      },
+      {
+        "category": "construcao_ferramentas_iluminacao",
+        "customers": 74,
+        "repeaters_90": 1,
+        "rate_90": 0.013513513513513514,
+        "ci_low": 0.002389463403456818,
+        "ci_high": 0.07265356519843233,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.002389463403456818,
+        "after_ci_high": 0.07265356519843233,
+        "after_day0_rate": 0.013513513513513514,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "tablets_impressao_imagem",
+        "customers": 72,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.05065117259645781,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.05065117259645781,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "construcao_ferramentas_ferramentas",
+        "customers": 63,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 3.469446951953614e-18,
+        "ci_high": 0.05747119958885172,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 3.469446951953614e-18,
+        "after_ci_high": 0.05747119958885172,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "moveis_quarto",
+        "customers": 51,
+        "repeaters_90": 2,
+        "rate_90": 0.0392156862745098,
+        "ci_low": 0.010821083352867085,
+        "ci_high": 0.13216305655362268,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.0034696926410608536,
+        "after_ci_high": 0.10304568726144975,
+        "after_day0_rate": 0.0196078431372549,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "dvds_blu_ray",
+        "customers": 40,
+        "repeaters_90": 1,
+        "rate_90": 0.025,
+        "ci_low": 0.0044268315026814095,
+        "ci_high": 0.1288136896347409,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.0044268315026814095,
+        "after_ci_high": 0.1288136896347409,
+        "after_day0_rate": 0.025,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.025
+      },
+      {
+        "category": "moveis_colchao_e_estofado",
+        "customers": 35,
+        "repeaters_90": 2,
+        "rate_90": 0.05714285714285714,
+        "ci_low": 0.015813161857108654,
+        "ci_high": 0.1860705742016492,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 6.938893903907228e-18,
+        "after_ci_high": 0.09890099232440402,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "fashion_roupa_feminina",
+        "customers": 29,
+        "repeaters_90": 1,
+        "rate_90": 0.034482758620689655,
+        "ci_low": 0.006113214292762653,
+        "ci_high": 0.17175521879320288,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.11696979849974075,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "portateis_casa_forno_e_cafe",
+        "customers": 29,
+        "repeaters_90": 1,
+        "rate_90": 0.034482758620689655,
+        "ci_low": 0.006113214292762653,
+        "ci_high": 0.17175521879320288,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.11696979849974075,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "flores",
+        "customers": 25,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 1.3877787807814457e-17,
+        "ci_high": 0.13319225093904846,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 1.3877787807814457e-17,
+        "after_ci_high": 0.13319225093904846,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "fashion_esporte",
+        "customers": 24,
+        "repeaters_90": 1,
+        "rate_90": 0.041666666666666664,
+        "ci_low": 0.0073934561655057685,
+        "ci_high": 0.20241806478655938,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 1.3877787807814457e-17,
+        "after_ci_high": 0.13797620467498017,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "livros_importados",
+        "customers": 24,
+        "repeaters_90": 1,
+        "rate_90": 0.041666666666666664,
+        "ci_low": 0.0073934561655057685,
+        "ci_high": 0.20241806478655938,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.0073934561655057685,
+        "after_ci_high": 0.20241806478655938,
+        "after_day0_rate": 0.041666666666666664,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.041666666666666664
+      },
+      {
+        "category": "cine_foto",
+        "customers": 22,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.14865487460862087,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.14865487460862087,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "musica",
+        "customers": 18,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.17587922364665765,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.17587922364665765,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "artigos_de_festas",
+        "customers": 16,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.1936076805344365,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.1936076805344365,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "casa_conforto_2",
+        "customers": 16,
+        "repeaters_90": 1,
+        "rate_90": 0.0625,
+        "ci_low": 0.01111934476464252,
+        "ci_high": 0.28328737570298945,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.01111934476464252,
+        "after_ci_high": 0.28328737570298945,
+        "after_day0_rate": 0.0625,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.0625
+      },
+      {
+        "category": "la_cuisine",
+        "customers": 13,
+        "repeaters_90": 1,
+        "rate_90": 0.07692307692307693,
+        "ci_low": 0.013710421242556586,
+        "ci_high": 0.3331395092109959,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.22809537235419838,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "cds_dvds_musicais",
+        "customers": 12,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 2.7755575615628914e-17,
+        "ci_high": 0.24249400665524085,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 2.7755575615628914e-17,
+        "after_ci_high": 0.24249400665524085,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "fraldas_higiene",
+        "customers": 7,
+        "repeaters_90": 1,
+        "rate_90": 0.14285714285714285,
+        "ci_low": 0.02567962434474355,
+        "ci_high": 0.5131278292743189,
+        "after_day0_repeaters": 1,
+        "after_ci_low": 0.02567962434474355,
+        "after_ci_high": 0.5131278292743189,
+        "after_day0_rate": 0.14285714285714285,
+        "same_category_repeaters": 1,
+        "same_category_rate": 0.14285714285714285
+      },
+      {
+        "category": "fashion_roupa_infanto_juvenil",
+        "customers": 5,
+        "repeaters_90": 1,
+        "rate_90": 0.2,
+        "ci_low": 0.03622410863243014,
+        "ci_high": 0.6244653702374747,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.43448246478317476,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "pc_gamer",
+        "customers": 4,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.4898908364545973,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.4898908364545973,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "artes_e_artesanato",
+        "customers": 3,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 5.551115123125783e-17,
+        "ci_high": 0.5614970317550454,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 5.551115123125783e-17,
+        "after_ci_high": 0.5614970317550454,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      },
+      {
+        "category": "seguros_e_servicos",
+        "customers": 1,
+        "repeaters_90": 0,
+        "rate_90": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.7934506856227626,
+        "after_day0_repeaters": 0,
+        "after_ci_low": 0.0,
+        "after_ci_high": 0.7934506856227626,
+        "after_day0_rate": 0.0,
+        "same_category_repeaters": 0,
+        "same_category_rate": 0.0
+      }
+    ],
+    "standardized": [
+      {
+        "category": "cama_mesa_banho",
+        "standardized_rate": 0.03950245503484544,
+        "ci_low": 0.034829019537740966,
+        "ci_high": 0.04417589053194991,
+        "odds_ratio_vs_largest": 1.0,
+        "holm_p_vs_largest": null
+      },
+      {
+        "category": "esporte_lazer",
+        "standardized_rate": 0.02906408142285366,
+        "ci_low": 0.024634381276430806,
+        "ci_high": 0.033493781569276515,
+        "odds_ratio_vs_largest": 0.7271923808153801,
+        "holm_p_vs_largest": 0.007227575985186568
+      },
+      {
+        "category": "beleza_saude",
+        "standardized_rate": 0.024177243990791877,
+        "ci_low": 0.020063134632854408,
+        "ci_high": 0.028291353348729346,
+        "odds_ratio_vs_largest": 0.6016395620827929,
+        "holm_p_vs_largest": 3.0583760090028476e-05
+      },
+      {
+        "category": "informatica_acessorios",
+        "standardized_rate": 0.022683300115910115,
+        "ci_low": 0.01854144237381975,
+        "ci_high": 0.02682515785800048,
+        "odds_ratio_vs_largest": 0.5635279934714444,
+        "holm_p_vs_largest": 6.58096923318937e-06
+      },
+      {
+        "category": "moveis_decoracao",
+        "standardized_rate": 0.03471678114453821,
+        "ci_low": 0.02940537118226658,
+        "ci_high": 0.04002819110680984,
+        "odds_ratio_vs_largest": 0.8741356238111468,
+        "holm_p_vs_largest": 0.37953122707843234
+      },
+      {
+        "category": "utilidades_domesticas",
+        "standardized_rate": 0.016560868514520943,
+        "ci_low": 0.012531828477448985,
+        "ci_high": 0.0205899085515929,
+        "odds_ratio_vs_largest": 0.40864897708358244,
+        "holm_p_vs_largest": 4.296747651698886e-09
+      },
+      {
+        "category": "relogios_presentes",
+        "standardized_rate": 0.01894471379433651,
+        "ci_low": 0.014142336752909254,
+        "ci_high": 0.02374709083576377,
+        "odds_ratio_vs_largest": 0.46870427556520383,
+        "holm_p_vs_largest": 3.3231694705450172e-06
+      },
+      {
+        "category": "telefonia",
+        "standardized_rate": 0.01463862052347788,
+        "ci_low": 0.010500463062465867,
+        "ci_high": 0.018776777984489894,
+        "odds_ratio_vs_largest": 0.36045172681502197,
+        "holm_p_vs_largest": 3.2103098602036465e-09
+      },
+      {
+        "category": "brinquedos",
+        "standardized_rate": 0.017940812795874297,
+        "ci_low": 0.01307756176497895,
+        "ci_high": 0.022804063826769645,
+        "odds_ratio_vs_largest": 0.44337489596646257,
+        "holm_p_vs_largest": 2.0955769895866166e-06
+      },
+      {
+        "category": "cool_stuff",
+        "standardized_rate": 0.00926063774027581,
+        "ci_low": 0.00570162320999381,
+        "ci_high": 0.01281965227055781,
+        "odds_ratio_vs_largest": 0.22668422581867945,
+        "holm_p_vs_largest": 1.8809999189756225e-11
+      },
+      {
+        "category": "ferramentas_jardim",
+        "standardized_rate": 0.017079540292253427,
+        "ci_low": 0.012234956185273132,
+        "ci_high": 0.021924124399233722,
+        "odds_ratio_vs_largest": 0.4216888223346083,
+        "holm_p_vs_largest": 1.0656246440946706e-06
+      },
+      {
+        "category": "automotivo",
+        "standardized_rate": 0.01715620315883251,
+        "ci_low": 0.011951209002672422,
+        "ci_high": 0.0223611973149926,
+        "odds_ratio_vs_largest": 0.4236174559727497,
+        "holm_p_vs_largest": 5.577511005427756e-06
+      },
+      {
+        "category": "perfumaria",
+        "standardized_rate": 0.017920582443673453,
+        "ci_low": 0.012422058304238854,
+        "ci_high": 0.02341910658310805,
+        "odds_ratio_vs_largest": 0.4428650412763376,
+        "holm_p_vs_largest": 2.0688038076453725e-05
+      },
+      {
+        "category": "bebes",
+        "standardized_rate": 0.018048074785887023,
+        "ci_low": 0.011948700849480314,
+        "ci_high": 0.024147448722293734,
+        "odds_ratio_vs_largest": 0.44607854233244665,
+        "holm_p_vs_largest": 0.00010592176977586209
+      },
+      {
+        "category": "eletronicos",
+        "standardized_rate": 0.011046619128285947,
+        "ci_low": 0.006386576074151118,
+        "ci_high": 0.015706662182420776,
+        "odds_ratio_vs_largest": 0.2709322818868874,
+        "holm_p_vs_largest": 1.499311173131491e-07
+      },
+      {
+        "category": "papelaria",
+        "standardized_rate": 0.014748582443996508,
+        "ci_low": 0.008746145236395775,
+        "ci_high": 0.02075101965159724,
+        "odds_ratio_vs_largest": 0.36320334848271346,
+        "holm_p_vs_largest": 3.511485335634571e-05
+      },
+      {
+        "category": "fashion_bolsas_e_acessorios",
+        "standardized_rate": 0.04027682071431317,
+        "ci_low": 0.029827128667353663,
+        "ci_high": 0.05072651276127267,
+        "odds_ratio_vs_largest": 1.0204932610704014,
+        "holm_p_vs_largest": 0.893901908018984
+      },
+      {
+        "category": "__unknown__",
+        "standardized_rate": 0.01828452477671889,
+        "ci_low": 0.01072439482671138,
+        "ci_high": 0.025844654726726403,
+        "odds_ratio_vs_largest": 0.45204076196643195,
+        "holm_p_vs_largest": 0.002432410901165779
+      },
+      {
+        "category": "pet_shop",
+        "standardized_rate": 0.022112819929744863,
+        "ci_low": 0.013163711412126656,
+        "ci_high": 0.031061928447363073,
+        "odds_ratio_vs_largest": 0.5490078729335889,
+        "holm_p_vs_largest": 0.019870658593735456
+      },
+      {
+        "category": "moveis_escritorio",
+        "standardized_rate": 0.01592404223215078,
+        "ci_low": 0.00794328613386936,
+        "ci_high": 0.0239047983304322,
+        "odds_ratio_vs_largest": 0.39265899230410073,
+        "holm_p_vs_largest": 0.002432410901165779
+      }
+    ],
+    "model": {
+      "formula": "repeated_90 ~ C(model_category) + C(cohort_month) + C(customer_state) + log_sales + np.log1p(index_items) + index_category_count",
+      "converged": true,
+      "n": 68425,
+      "reference_category": "cama_mesa_banho",
+      "lr_statistic": 208.75587918552628,
+      "lr_df": 20,
+      "omnibus_p_value": 2.068678901796829e-33,
+      "standardization_population": "all eligible people; same first-month, state, value and basket distribution",
+      "illustrative_pair": {
+        "first": "cama_mesa_banho",
+        "second": "esporte_lazer",
+        "second_minus_first": -0.010438373611991777,
+        "ci_low": -0.016878570914909477,
+        "ci_high": -0.003998176309074076
+      }
+    },
+    "after_day0_model": {
+      "standardized": [
+        {
+          "category": "cama_mesa_banho",
+          "standardized_rate": 0.0188699818646854,
+          "ci_low": 0.015603732888104474,
+          "ci_high": 0.022136230841266327,
+          "odds_ratio_vs_largest": 1.0,
+          "holm_p_vs_largest": null
+        },
+        {
+          "category": "esporte_lazer",
+          "standardized_rate": 0.016113971531792174,
+          "ci_low": 0.012792365662591936,
+          "ci_high": 0.019435577400992412,
+          "odds_ratio_vs_largest": 0.8513500751136667,
+          "holm_p_vs_largest": 0.7504734904499472
+        },
+        {
+          "category": "beleza_saude",
+          "standardized_rate": 0.012959420535277936,
+          "ci_low": 0.009930301441177814,
+          "ci_high": 0.01598853962937806,
+          "odds_ratio_vs_largest": 0.6823086316718622,
+          "holm_p_vs_largest": 0.17124196910585535
+        },
+        {
+          "category": "informatica_acessorios",
+          "standardized_rate": 0.008726273881511676,
+          "ci_low": 0.00609269916663706,
+          "ci_high": 0.011359848596386292,
+          "odds_ratio_vs_largest": 0.457302903401801,
+          "holm_p_vs_largest": 0.00026722561352715416
+        },
+        {
+          "category": "moveis_decoracao",
+          "standardized_rate": 0.015368285786769447,
+          "ci_low": 0.011805238526748953,
+          "ci_high": 0.01893133304678994,
+          "odds_ratio_vs_largest": 0.8112853337848943,
+          "holm_p_vs_largest": 0.6527057011233244
+        },
+        {
+          "category": "utilidades_domesticas",
+          "standardized_rate": 0.00914578230994729,
+          "ci_low": 0.006119776416092255,
+          "ci_high": 0.012171788203802325,
+          "odds_ratio_vs_largest": 0.47950798804434924,
+          "holm_p_vs_largest": 0.00246092430731892
+        },
+        {
+          "category": "relogios_presentes",
+          "standardized_rate": 0.013928763054503928,
+          "ci_low": 0.00991255068852439,
+          "ci_high": 0.017944975420483466,
+          "odds_ratio_vs_largest": 0.7341274785876828,
+          "holm_p_vs_largest": 0.5507739456303878
+        },
+        {
+          "category": "telefonia",
+          "standardized_rate": 0.012591635190063764,
+          "ci_low": 0.008600105786622854,
+          "ci_high": 0.016583164593504673,
+          "odds_ratio_vs_largest": 0.662676549563753,
+          "holm_p_vs_largest": 0.2565309414044173
+        },
+        {
+          "category": "brinquedos",
+          "standardized_rate": 0.012203478426187374,
+          "ci_low": 0.008206969222187799,
+          "ci_high": 0.01619998763018695,
+          "odds_ratio_vs_largest": 0.641974263597275,
+          "holm_p_vs_largest": 0.251059527064327
+        },
+        {
+          "category": "cool_stuff",
+          "standardized_rate": 0.0055983726932649445,
+          "ci_low": 0.0028469402816692765,
+          "ci_high": 0.008349805104860612,
+          "odds_ratio_vs_largest": 0.2923808916552685,
+          "holm_p_vs_largest": 8.94915931409482e-05
+        },
+        {
+          "category": "ferramentas_jardim",
+          "standardized_rate": 0.012274491407735472,
+          "ci_low": 0.008175005996928317,
+          "ci_high": 0.016373976818542628,
+          "odds_ratio_vs_largest": 0.6457604111823355,
+          "holm_p_vs_largest": 0.2565309414044173
+        },
+        {
+          "category": "automotivo",
+          "standardized_rate": 0.012116437142668938,
+          "ci_low": 0.007724685677218434,
+          "ci_high": 0.016508188608119444,
+          "odds_ratio_vs_largest": 0.6373343524481069,
+          "holm_p_vs_largest": 0.2565309414044173
+        },
+        {
+          "category": "perfumaria",
+          "standardized_rate": 0.011627062624340132,
+          "ci_low": 0.007188465930323467,
+          "ci_high": 0.016065659318356795,
+          "odds_ratio_vs_largest": 0.6112637681975623,
+          "holm_p_vs_largest": 0.2565309414044173
+        },
+        {
+          "category": "bebes",
+          "standardized_rate": 0.012952161920465296,
+          "ci_low": 0.007787025472295289,
+          "ci_high": 0.018117298368635303,
+          "odds_ratio_vs_largest": 0.6819210191609216,
+          "holm_p_vs_largest": 0.5507739456303878
+        },
+        {
+          "category": "eletronicos",
+          "standardized_rate": 0.008792559056163392,
+          "ci_low": 0.004434449148767174,
+          "ci_high": 0.01315066896355961,
+          "odds_ratio_vs_largest": 0.46081009926836514,
+          "holm_p_vs_largest": 0.07274079001837505
+        },
+        {
+          "category": "papelaria",
+          "standardized_rate": 0.009033781655398292,
+          "ci_low": 0.004305038319557041,
+          "ci_high": 0.013762524991239544,
+          "odds_ratio_vs_largest": 0.47357766090046394,
+          "holm_p_vs_largest": 0.14026442130834846
+        },
+        {
+          "category": "fashion_bolsas_e_acessorios",
+          "standardized_rate": 0.023506838427088624,
+          "ci_low": 0.015291788984103473,
+          "ci_high": 0.031721887870073774,
+          "odds_ratio_vs_largest": 1.252148395462443,
+          "holm_p_vs_largest": 0.7504734904499472
+        },
+        {
+          "category": "__unknown__",
+          "standardized_rate": 0.011901010024807465,
+          "ci_low": 0.005731545158865423,
+          "ci_high": 0.01807047489074951,
+          "odds_ratio_vs_largest": 0.6258543905656913,
+          "holm_p_vs_largest": 0.5507739456303878
+        },
+        {
+          "category": "pet_shop",
+          "standardized_rate": 0.017006332628561188,
+          "ci_low": 0.009205206371838689,
+          "ci_high": 0.024807458885283688,
+          "odds_ratio_vs_largest": 0.8993821254164619,
+          "holm_p_vs_largest": 0.7504734904499472
+        },
+        {
+          "category": "moveis_escritorio",
+          "standardized_rate": 0.00808362025307841,
+          "ci_low": 0.0025048920383613556,
+          "ci_high": 0.013662348467795465,
+          "odds_ratio_vs_largest": 0.42332603903515675,
+          "holm_p_vs_largest": 0.24770047504359421
+        }
+      ],
+      "model": {
+        "formula": "repeat_90_after_day0 ~ C(model_category) + C(cohort_month) + C(customer_state) + log_sales + np.log1p(index_items) + index_category_count",
+        "converged": true,
+        "n": 68425,
+        "reference_category": "cama_mesa_banho",
+        "lr_statistic": 68.618256611373,
+        "lr_df": 20,
+        "omnibus_p_value": 3.0568911156416935e-07,
+        "standardization_population": "all eligible people; same first-month, state, value and basket distribution",
+        "illustrative_pair": {
+          "first": "cama_mesa_banho",
+          "second": "esporte_lazer",
+          "second_minus_first": -0.0027560103328932266,
+          "ci_low": -0.007414420163681003,
+          "ci_high": 0.0019023994978945502
+        }
+      }
+    },
+    "same_population_90_vs_120": {
+      "people": 61784,
+      "repeaters_90": 1476,
+      "repeaters_120": 1611,
+      "rate_90": 0.023889680176097373,
+      "rate_120": 0.026074711899520913
+    },
+    "monthly_cohorts": [
+      {
+        "cohort_month": "2017-02",
+        "customers": 1628,
+        "repeaters": 28,
+        "rate": 0.0171990171990172
+      },
+      {
+        "cohort_month": "2017-03",
+        "customers": 2503,
+        "repeaters": 62,
+        "rate": 0.024770275669196963
+      },
+      {
+        "cohort_month": "2017-04",
+        "customers": 2256,
+        "repeaters": 48,
+        "rate": 0.02127659574468085
+      },
+      {
+        "cohort_month": "2017-05",
+        "customers": 3451,
+        "repeaters": 98,
+        "rate": 0.028397565922920892
+      },
+      {
+        "cohort_month": "2017-06",
+        "customers": 3037,
+        "repeaters": 86,
+        "rate": 0.02831741850510372
+      },
+      {
+        "cohort_month": "2017-07",
+        "customers": 3752,
+        "repeaters": 97,
+        "rate": 0.025852878464818763
+      },
+      {
+        "cohort_month": "2017-08",
+        "customers": 4057,
+        "repeaters": 112,
+        "rate": 0.027606605866403747
+      },
+      {
+        "cohort_month": "2017-09",
+        "customers": 4004,
+        "repeaters": 114,
+        "rate": 0.028471528471528472
+      },
+      {
+        "cohort_month": "2017-10",
+        "customers": 4328,
+        "repeaters": 97,
+        "rate": 0.022412199630314232
+      },
+      {
+        "cohort_month": "2017-11",
+        "customers": 7060,
+        "repeaters": 164,
+        "rate": 0.02322946175637394
+      },
+      {
+        "cohort_month": "2017-12",
+        "customers": 5338,
+        "repeaters": 92,
+        "rate": 0.017234919445485202
+      },
+      {
+        "cohort_month": "2018-01",
+        "customers": 6842,
+        "repeaters": 149,
+        "rate": 0.021777258111663256
+      },
+      {
+        "cohort_month": "2018-02",
+        "customers": 6288,
+        "repeaters": 188,
+        "rate": 0.02989821882951654
+      },
+      {
+        "cohort_month": "2018-03",
+        "customers": 6774,
+        "repeaters": 134,
+        "rate": 0.019781517567168585
+      },
+      {
+        "cohort_month": "2018-04",
+        "customers": 6582,
+        "repeaters": 111,
+        "rate": 0.016864175022789425
+      },
+      {
+        "cohort_month": "2018-05",
+        "customers": 525,
+        "repeaters": 16,
+        "rate": 0.030476190476190476
+      }
+    ]
+  },
+  "time": {
+    "periods": [
+      {
+        "year": 2017,
+        "orders": 17055,
+        "item_sales_brl": "2326958.07",
+        "items": 19233,
+        "average_order_value_brl": "136.4384678979771328056288478",
+        "items_per_order": 1.1277044854881266,
+        "mean_item_price_brl": "120.9877850569333957260957729",
+        "multiple_category_share": 0.007153327469950161
+      },
+      {
+        "year": 2018,
+        "orders": 39363,
+        "item_sales_brl": "5454903.48",
+        "items": 45145,
+        "average_order_value_brl": "138.5794649798033686456824937",
+        "items_per_order": 1.1468892106800803,
+        "mean_item_price_brl": "120.8307338575700520544910843",
+        "multiple_category_share": 0.008307293651398522
+      }
+    ],
+    "paired_months": [
+      {
+        "month": 2,
+        "sales_2017": "234223.40",
+        "sales_2018": "826437.13",
+        "orders_2017": 1653,
+        "orders_2018": 6555,
+        "sales_growth": "2.528414026950338864519941219"
+      },
+      {
+        "month": 3,
+        "sales_2017": "359198.85",
+        "sales_2018": "953356.25",
+        "orders_2017": 2546,
+        "orders_2018": 7003,
+        "sales_growth": "1.654118324710672097084943340"
+      },
+      {
+        "month": 4,
+        "sales_2017": "340669.68",
+        "sales_2018": "973534.09",
+        "orders_2017": 2303,
+        "orders_2018": 6798,
+        "sales_growth": "1.857706884862779687349927942"
+      },
+      {
+        "month": 5,
+        "sales_2017": "489338.25",
+        "sales_2018": "977544.69",
+        "orders_2017": 3546,
+        "orders_2018": 6749,
+        "sales_growth": "0.997687060024430953435583668"
+      },
+      {
+        "month": 6,
+        "sales_2017": "421923.37",
+        "sales_2018": "856077.86",
+        "orders_2017": 3135,
+        "orders_2018": 6099,
+        "sales_growth": "1.028988960720521359127369503"
+      },
+      {
+        "month": 7,
+        "sales_2017": "481604.52",
+        "sales_2018": "867953.46",
+        "orders_2017": 3872,
+        "orders_2018": 6159,
+        "sales_growth": "0.802212030734263042215633690"
+      }
+    ],
+    "growth": {
+      "sales": "1.344220787785832342049893490",
+      "orders": "1.308003518029903254177660510",
+      "aov": "0.015692034034178558383785115",
+      "sales_delta_brl": "3127945.41",
+      "order_count_contribution_brl": "3067550.023318763713187926703",
+      "aov_contribution_brl": "60395.3866812362868120732972",
+      "order_count_contribution_share": "0.9806916749607736003256932489",
+      "aov_delta_brl": "2.1409970818262358400536459",
+      "mix_aov_contribution_brl": "3.707570980961963242080532133",
+      "within_cell_aov_contribution_brl": "-1.566573899135727402026886249"
+    },
+    "mix_cells": [
+      {
+        "category_group": "__other__",
+        "state_group": "MG",
+        "orders_2017": 769,
+        "orders_2018": 1616,
+        "aov_2017": "121.6780364109232769830949285",
+        "aov_2018": "141.0469616336633663366336634",
+        "mix_contribution_brl": "-0.530131114960646508329783228",
+        "within_contribution_brl": "0.834250580867705427778557286"
+      },
+      {
+        "category_group": "__other__",
+        "state_group": "RJ",
+        "orders_2017": 950,
+        "orders_2018": 1733,
+        "aov_2017": "150.2420421052631578947368421",
+        "aov_2018": "148.5350721292556260819388344",
+        "mix_contribution_brl": "-1.744264413963188830765689332",
+        "within_contribution_brl": "-0.08511656940182424431959974405"
+      },
+      {
+        "category_group": "__other__",
+        "state_group": "SP",
+        "orders_2017": 2375,
+        "orders_2018": 6213,
+        "aov_2017": "137.8129263157894736842105263",
+        "aov_2018": "130.9672010300981812328987607",
+        "mix_contribution_brl": "2.497401333857543717926194710",
+        "within_contribution_brl": "-1.016911713433290117867690464"
+      },
+      {
+        "category_group": "__other__",
+        "state_group": "__other__",
+        "orders_2017": 2290,
+        "orders_2018": 4531,
+        "aov_2017": "152.9471135371179039301310044",
+        "aov_2018": "166.1249017876848377841536085",
+        "mix_contribution_brl": "-3.057248852170897312445105606",
+        "within_contribution_brl": "1.643135590832366164333593368"
+      },
+      {
+        "category_group": "automotivo",
+        "state_group": "MG",
+        "orders_2017": 59,
+        "orders_2018": 215,
+        "aov_2017": "224.5711864406779661016949153",
+        "aov_2018": "145.5803720930232558139534884",
+        "mix_contribution_brl": "0.3706301631740943540490736550",
+        "within_contribution_brl": "-0.3523534620293850876536705724"
+      },
+      {
+        "category_group": "automotivo",
+        "state_group": "RJ",
+        "orders_2017": 58,
+        "orders_2018": 191,
+        "aov_2017": "221.2512068965517241379310345",
+        "aov_2018": "127.0721465968586387434554974",
+        "mix_contribution_brl": "0.2527974500330897820438757421",
+        "within_contribution_brl": "-0.3886315253160965549641973876"
+      },
+      {
+        "category_group": "automotivo",
+        "state_group": "SP",
+        "orders_2017": 218,
+        "orders_2018": 760,
+        "aov_2017": "191.3221559633027522935779817",
+        "aov_2018": "118.9110263157894736842105263",
+        "mix_contribution_brl": "1.012181697789587233871206998",
+        "within_contribution_brl": "-1.161823787335616545737434813"
+      },
+      {
+        "category_group": "automotivo",
+        "state_group": "__other__",
+        "orders_2017": 186,
+        "orders_2018": 658,
+        "aov_2017": "183.2806989247311827956989247",
+        "aov_2018": "177.1775987841945288753799392",
+        "mix_contribution_brl": "1.047187743800431333658290252",
+        "within_contribution_brl": "-0.08429021592852594572037454745"
+      },
+      {
+        "category_group": "beleza_saude",
+        "state_group": "MG",
+        "orders_2017": 151,
+        "orders_2018": 448,
+        "aov_2017": "129.7629801324503311258278146",
+        "aov_2018": "178.7389732142857142857142857",
+        "mix_contribution_brl": "0.3898751677868785740739591898",
+        "within_contribution_brl": "0.4955135065261384560802349180"
+      },
+      {
+        "category_group": "beleza_saude",
+        "state_group": "RJ",
+        "orders_2017": 146,
+        "orders_2018": 417,
+        "aov_2017": "183.2752054794520547945205479",
+        "aov_2018": "135.9047721822541966426858513",
+        "mix_contribution_brl": "0.3244728302092651521492269450",
+        "within_contribution_brl": "-0.4536724231284378945182433290"
+      },
+      {
+        "category_group": "beleza_saude",
+        "state_group": "SP",
+        "orders_2017": 493,
+        "orders_2018": 1802,
+        "aov_2017": "113.8180527383367139959432049",
+        "aov_2018": "122.4264872364039955604883463",
+        "mix_contribution_brl": "1.993024146426762793047176611",
+        "within_contribution_brl": "0.3214626608605542211693937761"
+      },
+      {
+        "category_group": "beleza_saude",
+        "state_group": "__other__",
+        "orders_2017": 470,
+        "orders_2018": 1291,
+        "aov_2017": "169.6773404255319148936170213",
+        "aov_2018": "161.3124786986831913245546088",
+        "mix_contribution_brl": "0.8670933746551315730092501465",
+        "within_contribution_brl": "-0.2524314423095287271971685616"
+      },
+      {
+        "category_group": "cama_mesa_banho",
+        "state_group": "MG",
+        "orders_2017": 241,
+        "orders_2018": 402,
+        "aov_2017": "123.3495850622406639004149378",
+        "aov_2018": "118.8901990049751243781094527",
+        "mix_contribution_brl": "-0.4745619337824650841263561948",
+        "within_contribution_brl": "-0.0542782862555005565197545797"
+      },
+      {
+        "category_group": "cama_mesa_banho",
+        "state_group": "RJ",
+        "orders_2017": 237,
+        "orders_2018": 477,
+        "aov_2017": "104.9914767932489451476793249",
+        "aov_2018": "105.3053039832285115303983229",
+        "mix_contribution_brl": "-0.1869790006735567056000510743",
+        "within_contribution_brl": "0.004081981161128230238985024678"
+      },
+      {
+        "category_group": "cama_mesa_banho",
+        "state_group": "SP",
+        "orders_2017": 767,
+        "orders_2018": 1796,
+        "aov_2017": "109.6097262059973924380704042",
+        "aov_2018": "109.1016648106904231625835189",
+        "mix_contribution_brl": "0.07156835255035155309643488855",
+        "within_contribution_brl": "-0.02301486432780414346972138650"
+      },
+      {
+        "category_group": "cama_mesa_banho",
+        "state_group": "__other__",
+        "orders_2017": 503,
+        "orders_2018": 907,
+        "aov_2017": "112.7937574552683896620278330",
+        "aov_2018": "114.2629878721058434399117971",
+        "mix_contribution_brl": "-0.732357274510267672603762830",
+        "within_contribution_brl": "0.03859283388477548703315959162"
+      },
+      {
+        "category_group": "cool_stuff",
+        "state_group": "MG",
+        "orders_2017": 116,
+        "orders_2018": 110,
+        "aov_2017": "188.1181896551724137931034483",
+        "aov_2018": "156.0815454545454545454545455",
+        "mix_contribution_brl": "-0.6896079603226511404517741275",
+        "within_contribution_brl": "-0.1537122502666921550470749473"
+      },
+      {
+        "category_group": "cool_stuff",
+        "state_group": "RJ",
+        "orders_2017": 126,
+        "orders_2018": 125,
+        "aov_2017": "155.8751587301587301587301587",
+        "aov_2018": "179.13152",
+        "mix_contribution_brl": "-0.705572947766847897939489316",
+        "within_contribution_brl": "0.1228335159385531036929156202"
+      },
+      {
+        "category_group": "cool_stuff",
+        "state_group": "SP",
+        "orders_2017": 311,
+        "orders_2018": 366,
+        "aov_2017": "173.4271061093247588424437299",
+        "aov_2018": "162.1615573770491803278688525",
+        "mix_contribution_brl": "-1.499586311009717291399911913",
+        "within_contribution_brl": "-0.1550882663310036097959595156"
+      },
+      {
+        "category_group": "cool_stuff",
+        "state_group": "__other__",
+        "orders_2017": 385,
+        "orders_2018": 379,
+        "aov_2017": "172.0325714285714285714285714",
+        "aov_2018": "193.5020052770448548812664908",
+        "mix_contribution_brl": "-2.366049395280504310551768251",
+        "within_contribution_brl": "0.3456831801023855574472775672"
+      },
+      {
+        "category_group": "esporte_lazer",
+        "state_group": "MG",
+        "orders_2017": 149,
+        "orders_2018": 329,
+        "aov_2017": "133.7147651006711409395973154",
+        "aov_2018": "131.0825835866261398176291793",
+        "mix_contribution_brl": "-0.05009146812787246616088076835",
+        "within_contribution_brl": "-0.02249797097658546348392829520"
+      },
+      {
+        "category_group": "esporte_lazer",
+        "state_group": "RJ",
+        "orders_2017": 164,
+        "orders_2018": 334,
+        "aov_2017": "145.8542682926829268292682927",
+        "aov_2018": "129.7003892215568862275449102",
+        "mix_contribution_brl": "-0.1558017414632518048990838922",
+        "within_contribution_brl": "-0.1462012804514165087521890588"
+      },
+      {
+        "category_group": "esporte_lazer",
+        "state_group": "SP",
+        "orders_2017": 517,
+        "orders_2018": 1328,
+        "aov_2017": "120.7929980657640232108317215",
+        "aov_2018": "117.9146987951807228915662651",
+        "mix_contribution_brl": "0.4086168469512822206349561195",
+        "within_contribution_brl": "-0.0921789113492472544314100299"
+      },
+      {
+        "category_group": "esporte_lazer",
+        "state_group": "__other__",
+        "orders_2017": 474,
+        "orders_2018": 958,
+        "aov_2017": "127.1857172995780590717299578",
+        "aov_2018": "143.2977661795407098121085595",
+        "mix_contribution_brl": "-0.4672413297892737336243011420",
+        "within_contribution_brl": "0.4199606517907398698829179439"
+      },
+      {
+        "category_group": "informatica_acessorios",
+        "state_group": "MG",
+        "orders_2017": 125,
+        "orders_2018": 407,
+        "aov_2017": "119.19344",
+        "aov_2018": "119.5511302211302211302211302",
+        "mix_contribution_brl": "0.3593619208696843675032278412",
+        "within_contribution_brl": "0.003159994234327675110934800999"
+      },
+      {
+        "category_group": "informatica_acessorios",
+        "state_group": "RJ",
+        "orders_2017": 155,
+        "orders_2018": 359,
+        "aov_2017": "189.5925161290322580645161290",
+        "aov_2018": "120.9188579387186629526462396",
+        "mix_contribution_brl": "0.004967545806200990426193424436",
+        "within_contribution_brl": "-0.625221594120147644542958939"
+      },
+      {
+        "category_group": "informatica_acessorios",
+        "state_group": "SP",
+        "orders_2017": 386,
+        "orders_2018": 1257,
+        "aov_2017": "142.9666580310880829015544041",
+        "aov_2018": "125.2147016706443914081145585",
+        "mix_contribution_brl": "1.247161671921399666887827369",
+        "within_contribution_brl": "-0.4843284067469351943937907932"
+      },
+      {
+        "category_group": "informatica_acessorios",
+        "state_group": "__other__",
+        "orders_2017": 420,
+        "orders_2018": 987,
+        "aov_2017": "184.8226428571428571428571429",
+        "aov_2018": "127.8370010131712259371833840",
+        "mix_contribution_brl": "0.0700512427985943178558541794",
+        "within_contribution_brl": "-1.416107950083746246220067468"
+      },
+      {
+        "category_group": "moveis_decoracao",
+        "state_group": "MG",
+        "orders_2017": 144,
+        "orders_2018": 257,
+        "aov_2017": "93.95263888888888888888888889",
+        "aov_2018": "124.4627237354085603112840467",
+        "mix_contribution_brl": "-0.2090560304458750031161838960",
+        "within_contribution_brl": "0.2284022429789693681707955612"
+      },
+      {
+        "category_group": "moveis_decoracao",
+        "state_group": "RJ",
+        "orders_2017": 165,
+        "orders_2018": 292,
+        "aov_2017": "100.3903030303030303030303030",
+        "aov_2018": "129.1169520547945205479452055",
+        "mix_contribution_brl": "-0.2589356454013556002793158001",
+        "within_contribution_brl": "0.2455082269105259007264250210"
+      },
+      {
+        "category_group": "moveis_decoracao",
+        "state_group": "SP",
+        "orders_2017": 550,
+        "orders_2018": 934,
+        "aov_2017": "92.60763636363636363636363636",
+        "aov_2018": "115.8439507494646680942184154",
+        "mix_contribution_brl": "-0.888081010773294091124563764",
+        "within_contribution_brl": "0.650343470747414500419185719"
+      },
+      {
+        "category_group": "moveis_decoracao",
+        "state_group": "__other__",
+        "orders_2017": 404,
+        "orders_2018": 803,
+        "aov_2017": "107.2995297029702970297029703",
+        "aov_2018": "134.0761145703611457036114570",
+        "mix_contribution_brl": "-0.3968457111112791391453577680",
+        "within_contribution_brl": "0.5902621787810843759316812885"
+      },
+      {
+        "category_group": "relogios_presentes",
+        "state_group": "MG",
+        "orders_2017": 57,
+        "orders_2018": 317,
+        "aov_2017": "273.9031578947368421052631579",
+        "aov_2018": "178.6268138801261829652996845",
+        "mix_contribution_brl": "1.065961402091065822284504158",
+        "within_contribution_brl": "-0.5428549001773779417312851745"
+      },
+      {
+        "category_group": "relogios_presentes",
+        "state_group": "RJ",
+        "orders_2017": 90,
+        "orders_2018": 404,
+        "aov_2017": "273.7887777777777777777777778",
+        "aov_2018": "204.9888366336633663366336634",
+        "mix_contribution_brl": "1.193688470960303610413750156",
+        "within_contribution_brl": "-0.534592406324469598452242924"
+      },
+      {
+        "category_group": "relogios_presentes",
+        "state_group": "SP",
+        "orders_2017": 220,
+        "orders_2018": 981,
+        "aov_2017": "267.8476818181818181818181818",
+        "aov_2018": "192.4987971457696228338430173",
+        "mix_contribution_brl": "2.767243495314267615488392630",
+        "within_contribution_brl": "-1.424897287585027308811243284"
+      },
+      {
+        "category_group": "relogios_presentes",
+        "state_group": "__other__",
+        "orders_2017": 205,
+        "orders_2018": 1002,
+        "aov_2017": "279.2255609756097560975609756",
+        "aov_2018": "216.7802095808383233532934132",
+        "mix_contribution_brl": "3.332028225732805749489731326",
+        "within_contribution_brl": "-1.170079525084837336237806115"
+      },
+      {
+        "category_group": "telefonia",
+        "state_group": "MG",
+        "orders_2017": 105,
+        "orders_2018": 142,
+        "aov_2017": "43.88733333333333333333333333",
+        "aov_2018": "86.06309859154929577464788732",
+        "mix_contribution_brl": "-0.1656285641610242552740592430",
+        "within_contribution_brl": "0.2059021060231826456710343254"
+      },
+      {
+        "category_group": "telefonia",
+        "state_group": "RJ",
+        "orders_2017": 92,
+        "orders_2018": 143,
+        "aov_2017": "55.85402173913043478260869565",
+        "aov_2018": "91.32615384615384615384615385",
+        "mix_contribution_brl": "-0.1296259468350111452915135342",
+        "within_contribution_brl": "0.1601064072256592167083338740"
+      },
+      {
+        "category_group": "telefonia",
+        "state_group": "SP",
+        "orders_2017": 293,
+        "orders_2018": 600,
+        "aov_2017": "57.97679180887372013651877133",
+        "aov_2018": "65.43675",
+        "mix_contribution_brl": "-0.1195242905041183231133784204",
+        "within_contribution_brl": "0.1209350731813133397694576165"
+      },
+      {
+        "category_group": "telefonia",
+        "state_group": "__other__",
+        "orders_2017": 371,
+        "orders_2018": 637,
+        "aov_2017": "52.28458221024258760107816712",
+        "aov_2018": "91.13430141287284144427001570",
+        "mix_contribution_brl": "-0.3994532805303974269010656894",
+        "within_contribution_brl": "0.736898778046681989430052200"
+      },
+      {
+        "category_group": "utilidades_domesticas",
+        "state_group": "MG",
+        "orders_2017": 137,
+        "orders_2018": 290,
+        "aov_2017": "80.07861313868613138686131387",
+        "aov_2018": "118.739",
+        "mix_contribution_brl": "-0.06615758476139091435921601835",
+        "within_contribution_brl": "0.2976880637518915945961224382"
+      },
+      {
+        "category_group": "utilidades_domesticas",
+        "state_group": "RJ",
+        "orders_2017": 154,
+        "orders_2018": 294,
+        "aov_2017": "84.60993506493506493506493506",
+        "aov_2018": "110.9253061224489795918367347",
+        "mix_contribution_brl": "-0.1525827156599157172670316718",
+        "within_contribution_brl": "0.2170827720660997655177462006"
+      },
+      {
+        "category_group": "utilidades_domesticas",
+        "state_group": "SP",
+        "orders_2017": 500,
+        "orders_2018": 1159,
+        "aov_2017": "80.32122",
+        "aov_2018": "114.5072993960310612597066437",
+        "mix_contribution_brl": "0.01236948264488903690500455476",
+        "within_contribution_brl": "1.004400855839806923038091896"
+      },
+      {
+        "category_group": "utilidades_domesticas",
+        "state_group": "__other__",
+        "orders_2017": 327,
+        "orders_2018": 712,
+        "aov_2017": "113.7485932721712538226299694",
+        "aov_2018": "134.5479915730337078651685393",
+        "mix_contribution_brl": "-0.1347270604068638479639552850",
+        "within_contribution_brl": "0.3875064680764648650940296437"
+      }
+    ],
+    "mix_categories": [
+      "cama_mesa_banho",
+      "beleza_saude",
+      "esporte_lazer",
+      "informatica_acessorios",
+      "utilidades_domesticas",
+      "moveis_decoracao",
+      "relogios_presentes",
+      "telefonia",
+      "automotivo",
+      "cool_stuff"
+    ],
+    "mix_states": [
+      "SP",
+      "RJ",
+      "MG"
+    ],
+    "category_growth": [
+      {
+        "category": "cama_mesa_banho",
+        "sales_2017": "195416.15",
+        "sales_2018": "397607.61",
+        "pooled_orders": 5330
+      },
+      {
+        "category": "beleza_saude",
+        "sales_2017": "182213.04",
+        "sales_2018": "565614.29",
+        "pooled_orders": 5218
+      },
+      {
+        "category": "esporte_lazer",
+        "sales_2017": "166579.61",
+        "sales_2018": "380316.08",
+        "pooled_orders": 4253
+      },
+      {
+        "category": "informatica_acessorios",
+        "sales_2017": "177096.66",
+        "sales_2018": "375637.18",
+        "pooled_orders": 4096
+      },
+      {
+        "category": "utilidades_domesticas",
+        "sales_2017": "101357.10",
+        "sales_2018": "295558.48",
+        "pooled_orders": 3573
+      },
+      {
+        "category": "moveis_decoracao",
+        "sales_2017": "124376.79",
+        "sales_2018": "285550.44",
+        "pooled_orders": 3549
+      },
+      {
+        "category": "relogios_presentes",
+        "sales_2017": "156421.20",
+        "sales_2018": "545495.28",
+        "pooled_orders": 3276
+      },
+      {
+        "category": "telefonia",
+        "sales_2017": "46131.52",
+        "sales_2018": "122595.20",
+        "pooled_orders": 2383
+      },
+      {
+        "category": "automotivo",
+        "sales_2017": "101880.71",
+        "sales_2018": "262525.80",
+        "pooled_orders": 2345
+      },
+      {
+        "category": "cool_stuff",
+        "sales_2017": "161630.35",
+        "sales_2018": "172248.80",
+        "pooled_orders": 1918
+      },
+      {
+        "category": "brinquedos",
+        "sales_2017": "96130.81",
+        "sales_2018": "130149.55",
+        "pooled_orders": 1870
+      },
+      {
+        "category": "ferramentas_jardim",
+        "sales_2017": "107702.85",
+        "sales_2018": "168378.92",
+        "pooled_orders": 1806
+      },
+      {
+        "category": "perfumaria",
+        "sales_2017": "103678.09",
+        "sales_2018": "129392.75",
+        "pooled_orders": 1669
+      },
+      {
+        "category": "bebes",
+        "sales_2017": "42704.67",
+        "sales_2018": "199874.37",
+        "pooled_orders": 1595
+      },
+      {
+        "category": "eletronicos",
+        "sales_2017": "25223.39",
+        "sales_2018": "73498.14",
+        "pooled_orders": 1538
+      },
+      {
+        "category": "papelaria",
+        "sales_2017": "28831.97",
+        "sales_2018": "77307.11",
+        "pooled_orders": 1109
+      },
+      {
+        "category": "pet_shop",
+        "sales_2017": "37813.19",
+        "sales_2018": "91478.17",
+        "pooled_orders": 1072
+      },
+      {
+        "category": "fashion_bolsas_e_acessorios",
+        "sales_2017": "29005.91",
+        "sales_2018": "53465.58",
+        "pooled_orders": 958
+      },
+      {
+        "category": "moveis_escritorio",
+        "sales_2017": "63686.10",
+        "sales_2018": "114749.22",
+        "pooled_orders": 847
+      },
+      {
+        "category": "__unknown__",
+        "sales_2017": "41871.46",
+        "sales_2018": "47096.95",
+        "pooled_orders": 735
+      },
+      {
+        "category": "malas_acessorios",
+        "sales_2017": "43609.12",
+        "sales_2018": "38688.87",
+        "pooled_orders": 572
+      },
+      {
+        "category": "eletrodomesticos",
+        "sales_2017": "9645.57",
+        "sales_2018": "47591.75",
+        "pooled_orders": 559
+      },
+      {
+        "category": "construcao_ferramentas_construcao",
+        "sales_2017": "1459.49",
+        "sales_2018": "90605.27",
+        "pooled_orders": 480
+      },
+      {
+        "category": "consoles_games",
+        "sales_2017": "31064.16",
+        "sales_2018": "49967.57",
+        "pooled_orders": 441
+      },
+      {
+        "category": "eletroportateis",
+        "sales_2017": "60110.10",
+        "sales_2018": "65100.06",
+        "pooled_orders": 384
+      },
+      {
+        "category": "instrumentos_musicais",
+        "sales_2017": "29543.42",
+        "sales_2018": "80164.43",
+        "pooled_orders": 373
+      },
+      {
+        "category": "casa_construcao",
+        "sales_2017": "6596.65",
+        "sales_2018": "44757.65",
+        "pooled_orders": 315
+      },
+      {
+        "category": "livros_interesse_geral",
+        "sales_2017": "9286.20",
+        "sales_2018": "23151.12",
+        "pooled_orders": 296
+      },
+      {
+        "category": "alimentos",
+        "sales_2017": "4675.15",
+        "sales_2018": "11227.37",
+        "pooled_orders": 260
+      },
+      {
+        "category": "moveis_sala",
+        "sales_2017": "18825.85",
+        "sales_2018": "26350.46",
+        "pooled_orders": 253
+      },
+      {
+        "category": "casa_conforto",
+        "sales_2017": "16305.57",
+        "sales_2018": "15276.60",
+        "pooled_orders": 210
+      },
+      {
+        "category": "audio",
+        "sales_2017": "6711.64",
+        "sales_2018": "26321.37",
+        "pooled_orders": 195
+      },
+      {
+        "category": "livros_tecnicos",
+        "sales_2017": "1244.90",
+        "sales_2018": "10287.64",
+        "pooled_orders": 178
+      },
+      {
+        "category": "industria_comercio_e_negocios",
+        "sales_2017": "1399.73",
+        "sales_2018": "24126.65",
+        "pooled_orders": 177
+      },
+      {
+        "category": "market_place",
+        "sales_2017": "12735.30",
+        "sales_2018": "5926.71",
+        "pooled_orders": 176
+      },
+      {
+        "category": "construcao_ferramentas_iluminacao",
+        "sales_2017": "360.00",
+        "sales_2018": "25220.01",
+        "pooled_orders": 160
+      },
+      {
+        "category": "bebidas",
+        "sales_2017": "901.83",
+        "sales_2018": "13237.92",
+        "pooled_orders": 158
+      },
+      {
+        "category": "climatizacao",
+        "sales_2017": "13396.79",
+        "sales_2018": "16506.42",
+        "pooled_orders": 153
+      },
+      {
+        "category": "fashion_calcados",
+        "sales_2017": "7311.69",
+        "sales_2018": "7158.97",
+        "pooled_orders": 146
+      },
+      {
+        "category": "artes",
+        "sales_2017": "7808.80",
+        "sales_2018": "10709.60",
+        "pooled_orders": 144
+      },
+      {
+        "category": "eletrodomesticos_2",
+        "sales_2017": "4870.60",
+        "sales_2018": "70740.00",
+        "pooled_orders": 144
+      },
+      {
+        "category": "telefonia_fixa",
+        "sales_2017": "4212.73",
+        "sales_2018": "21837.12",
+        "pooled_orders": 132
+      },
+      {
+        "category": "moveis_cozinha_area_de_servico_jantar_e_jardim",
+        "sales_2017": "4283.06",
+        "sales_2018": "20134.72",
+        "pooled_orders": 130
+      },
+      {
+        "category": "agro_industria_e_comercio",
+        "sales_2017": "4456.77",
+        "sales_2018": "30512.37",
+        "pooled_orders": 115
+      },
+      {
+        "category": "alimentos_bebidas",
+        "sales_2017": "684.89",
+        "sales_2018": "6235.16",
+        "pooled_orders": 114
+      },
+      {
+        "category": "construcao_ferramentas_jardim",
+        "sales_2017": "4253.41",
+        "sales_2018": "8991.95",
+        "pooled_orders": 110
+      },
+      {
+        "category": "construcao_ferramentas_seguranca",
+        "sales_2017": "379.00",
+        "sales_2018": "24814.40",
+        "pooled_orders": 94
+      },
+      {
+        "category": "sinalizacao_e_seguranca",
+        "sales_2017": "1321.82",
+        "sales_2018": "14115.96",
+        "pooled_orders": 93
+      },
+      {
+        "category": "artigos_de_natal",
+        "sales_2017": "318.79",
+        "sales_2018": "4530.03",
+        "pooled_orders": 63
+      },
+      {
+        "category": "construcao_ferramentas_ferramentas",
+        "sales_2017": "1532.90",
+        "sales_2018": "10028.59",
+        "pooled_orders": 57
+      },
+      {
+        "category": "moveis_quarto",
+        "sales_2017": "4835.93",
+        "sales_2018": "7809.61",
+        "pooled_orders": 54
+      },
+      {
+        "category": "fashion_underwear_e_moda_praia",
+        "sales_2017": "1446.20",
+        "sales_2018": "1494.60",
+        "pooled_orders": 53
+      },
+      {
+        "category": "tablets_impressao_imagem",
+        "sales_2017": "4607.86",
+        "sales_2018": "1106.16",
+        "pooled_orders": 53
+      },
+      {
+        "category": "fashion_roupa_masculina",
+        "sales_2017": "3342.32",
+        "sales_2018": "1369.58",
+        "pooled_orders": 52
+      },
+      {
+        "category": "portateis_casa_forno_e_cafe",
+        "sales_2017": "71.90",
+        "sales_2018": "42488.06",
+        "pooled_orders": 52
+      },
+      {
+        "category": "cine_foto",
+        "sales_2017": "315.00",
+        "sales_2018": "5270.10",
+        "pooled_orders": 49
+      },
+      {
+        "category": "pcs",
+        "sales_2017": "3549.00",
+        "sales_2018": "46840.84",
+        "pooled_orders": 36
+      },
+      {
+        "category": "dvds_blu_ray",
+        "sales_2017": "2837.69",
+        "sales_2018": "1103.91",
+        "pooled_orders": 35
+      },
+      {
+        "category": "livros_importados",
+        "sales_2017": "131.49",
+        "sales_2018": "2138.87",
+        "pooled_orders": 34
+      },
+      {
+        "category": "musica",
+        "sales_2017": "1483.69",
+        "sales_2018": "3875.31",
+        "pooled_orders": 26
+      },
+      {
+        "category": "fraldas_higiene",
+        "sales_2017": "0",
+        "sales_2018": "933.00",
+        "pooled_orders": 19
+      },
+      {
+        "category": "fashion_roupa_feminina",
+        "sales_2017": "1216.80",
+        "sales_2018": "324.90",
+        "pooled_orders": 18
+      },
+      {
+        "category": "fashion_esporte",
+        "sales_2017": "959.82",
+        "sales_2018": "179.80",
+        "pooled_orders": 16
+      },
+      {
+        "category": "moveis_colchao_e_estofado",
+        "sales_2017": "814.69",
+        "sales_2018": "914.60",
+        "pooled_orders": 15
+      },
+      {
+        "category": "artigos_de_festas",
+        "sales_2017": "69.90",
+        "sales_2018": "1200.70",
+        "pooled_orders": 14
+      },
+      {
+        "category": "artes_e_artesanato",
+        "sales_2017": "171.76",
+        "sales_2018": "750.56",
+        "pooled_orders": 13
+      },
+      {
+        "category": "flores",
+        "sales_2017": "0",
+        "sales_2018": "491.04",
+        "pooled_orders": 13
+      },
+      {
+        "category": "casa_conforto_2",
+        "sales_2017": "381.58",
+        "sales_2018": "138.19",
+        "pooled_orders": 12
+      },
+      {
+        "category": "portateis_cozinha_e_preparadores_de_alimentos",
+        "sales_2017": "0",
+        "sales_2018": "2130.03",
+        "pooled_orders": 9
+      },
+      {
+        "category": "la_cuisine",
+        "sales_2017": "699.98",
+        "sales_2018": "669.00",
+        "pooled_orders": 8
+      },
+      {
+        "category": "pc_gamer",
+        "sales_2017": "519.96",
+        "sales_2018": "592.99",
+        "pooled_orders": 6
+      },
+      {
+        "category": "cds_dvds_musicais",
+        "sales_2017": "225.00",
+        "sales_2018": "65.00",
+        "pooled_orders": 5
+      },
+      {
+        "category": "fashion_roupa_infanto_juvenil",
+        "sales_2017": "220.00",
+        "sales_2018": "159.97",
+        "pooled_orders": 4
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2016-09-01",
+        "source_orders": 4,
+        "observed_days": 4,
+        "calendar_days": 30,
+        "first_observed_day": "2016-09-04",
+        "last_observed_day": "2016-09-15",
+        "orders": 1,
+        "item_sales_brl": "134.97",
+        "items": "3",
+        "canceled": 2,
+        "unavailable": 0,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      },
+      {
+        "month": "2016-10-01",
+        "source_orders": 324,
+        "observed_days": 10,
+        "calendar_days": 31,
+        "first_observed_day": "2016-10-02",
+        "last_observed_day": "2016-10-22",
+        "orders": 265,
+        "item_sales_brl": "40325.11",
+        "items": "313",
+        "canceled": 24,
+        "unavailable": 7,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      },
+      {
+        "month": "2016-11-01",
+        "source_orders": 0,
+        "observed_days": 0,
+        "calendar_days": 30,
+        "first_observed_day": null,
+        "last_observed_day": null,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "items": "0",
+        "canceled": 0,
+        "unavailable": 0,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      },
+      {
+        "month": "2016-12-01",
+        "source_orders": 1,
+        "observed_days": 1,
+        "calendar_days": 31,
+        "first_observed_day": "2016-12-23",
+        "last_observed_day": "2016-12-23",
+        "orders": 1,
+        "item_sales_brl": "10.90",
+        "items": "1",
+        "canceled": 0,
+        "unavailable": 0,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      },
+      {
+        "month": "2017-01-01",
+        "source_orders": 800,
+        "observed_days": 27,
+        "calendar_days": 31,
+        "first_observed_day": "2017-01-05",
+        "last_observed_day": "2017-01-31",
+        "orders": 750,
+        "item_sales_brl": "111798.36",
+        "items": "913",
+        "canceled": 3,
+        "unavailable": 10,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      },
+      {
+        "month": "2017-02-01",
+        "source_orders": 1780,
+        "observed_days": 28,
+        "calendar_days": 28,
+        "first_observed_day": "2017-02-01",
+        "last_observed_day": "2017-02-28",
+        "orders": 1653,
+        "item_sales_brl": "234223.40",
+        "items": "1858",
+        "canceled": 17,
+        "unavailable": 45,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-03-01",
+        "source_orders": 2682,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2017-03-01",
+        "last_observed_day": "2017-03-31",
+        "orders": 2546,
+        "item_sales_brl": "359198.85",
+        "items": "2897",
+        "canceled": 33,
+        "unavailable": 32,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-04-01",
+        "source_orders": 2404,
+        "observed_days": 30,
+        "calendar_days": 30,
+        "first_observed_day": "2017-04-01",
+        "last_observed_day": "2017-04-30",
+        "orders": 2303,
+        "item_sales_brl": "340669.68",
+        "items": "2569",
+        "canceled": 18,
+        "unavailable": 9,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-05-01",
+        "source_orders": 3700,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2017-05-01",
+        "last_observed_day": "2017-05-31",
+        "orders": 3546,
+        "item_sales_brl": "489338.25",
+        "items": "4004",
+        "canceled": 29,
+        "unavailable": 31,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-06-01",
+        "source_orders": 3245,
+        "observed_days": 30,
+        "calendar_days": 30,
+        "first_observed_day": "2017-06-01",
+        "last_observed_day": "2017-06-30",
+        "orders": 3135,
+        "item_sales_brl": "421923.37",
+        "items": "3489",
+        "canceled": 16,
+        "unavailable": 24,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-07-01",
+        "source_orders": 4026,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2017-07-01",
+        "last_observed_day": "2017-07-31",
+        "orders": 3872,
+        "item_sales_brl": "481604.52",
+        "items": "4416",
+        "canceled": 28,
+        "unavailable": 52,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-08-01",
+        "source_orders": 4331,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2017-08-01",
+        "last_observed_day": "2017-08-31",
+        "orders": 4193,
+        "item_sales_brl": "554699.70",
+        "items": "4797",
+        "canceled": 27,
+        "unavailable": 32,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-09-01",
+        "source_orders": 4285,
+        "observed_days": 30,
+        "calendar_days": 30,
+        "first_observed_day": "2017-09-01",
+        "last_observed_day": "2017-09-30",
+        "orders": 4150,
+        "item_sales_brl": "607399.67",
+        "items": "4737",
+        "canceled": 20,
+        "unavailable": 38,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-10-01",
+        "source_orders": 4631,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2017-10-01",
+        "last_observed_day": "2017-10-31",
+        "orders": 4478,
+        "item_sales_brl": "648247.65",
+        "items": "5214",
+        "canceled": 26,
+        "unavailable": 58,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-11-01",
+        "source_orders": 7544,
+        "observed_days": 30,
+        "calendar_days": 30,
+        "first_observed_day": "2017-11-01",
+        "last_observed_day": "2017-11-30",
+        "orders": 7289,
+        "item_sales_brl": "987765.37",
+        "items": "8475",
+        "canceled": 37,
+        "unavailable": 84,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2017-12-01",
+        "source_orders": 5673,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2017-12-01",
+        "last_observed_day": "2017-12-31",
+        "orders": 5513,
+        "item_sales_brl": "726033.19",
+        "items": "6187",
+        "canceled": 11,
+        "unavailable": 42,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-01-01",
+        "source_orders": 7269,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2018-01-01",
+        "last_observed_day": "2018-01-31",
+        "orders": 7069,
+        "item_sales_brl": "924645.00",
+        "items": "8037",
+        "canceled": 34,
+        "unavailable": 48,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-02-01",
+        "source_orders": 6728,
+        "observed_days": 28,
+        "calendar_days": 28,
+        "first_observed_day": "2018-02-01",
+        "last_observed_day": "2018-02-28",
+        "orders": 6555,
+        "item_sales_brl": "826437.13",
+        "items": "7518",
+        "canceled": 73,
+        "unavailable": 30,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-03-01",
+        "source_orders": 7211,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2018-03-01",
+        "last_observed_day": "2018-03-31",
+        "orders": 7003,
+        "item_sales_brl": "953356.25",
+        "items": "8017",
+        "canceled": 26,
+        "unavailable": 17,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-04-01",
+        "source_orders": 6939,
+        "observed_days": 30,
+        "calendar_days": 30,
+        "first_observed_day": "2018-04-01",
+        "last_observed_day": "2018-04-30",
+        "orders": 6798,
+        "item_sales_brl": "973534.09",
+        "items": "7827",
+        "canceled": 15,
+        "unavailable": 5,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-05-01",
+        "source_orders": 6873,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2018-05-01",
+        "last_observed_day": "2018-05-31",
+        "orders": 6749,
+        "item_sales_brl": "977544.69",
+        "items": "7810",
+        "canceled": 24,
+        "unavailable": 16,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-06-01",
+        "source_orders": 6167,
+        "observed_days": 30,
+        "calendar_days": 30,
+        "first_observed_day": "2018-06-01",
+        "last_observed_day": "2018-06-30",
+        "orders": 6099,
+        "item_sales_brl": "856077.86",
+        "items": "7010",
+        "canceled": 18,
+        "unavailable": 4,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-07-01",
+        "source_orders": 6292,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2018-07-01",
+        "last_observed_day": "2018-07-31",
+        "orders": 6159,
+        "item_sales_brl": "867953.46",
+        "items": "6963",
+        "canceled": 41,
+        "unavailable": 18,
+        "regular_comparison_month": true,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-08-01",
+        "source_orders": 6512,
+        "observed_days": 31,
+        "calendar_days": 31,
+        "first_observed_day": "2018-08-01",
+        "last_observed_day": "2018-08-31",
+        "orders": 6351,
+        "item_sales_brl": "838576.64",
+        "items": "7142",
+        "canceled": 84,
+        "unavailable": 7,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": true
+      },
+      {
+        "month": "2018-09-01",
+        "source_orders": 16,
+        "observed_days": 11,
+        "calendar_days": 30,
+        "first_observed_day": "2018-09-03",
+        "last_observed_day": "2018-09-29",
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "items": "0",
+        "canceled": 15,
+        "unavailable": 0,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      },
+      {
+        "month": "2018-10-01",
+        "source_orders": 4,
+        "observed_days": 4,
+        "calendar_days": 31,
+        "first_observed_day": "2018-10-01",
+        "last_observed_day": "2018-10-17",
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "items": "0",
+        "canceled": 4,
+        "unavailable": 0,
+        "regular_comparison_month": false,
+        "all_calendar_days_observed": false
+      }
+    ],
+    "tail_daily": [
+      {
+        "purchase_date": "2018-07-01",
+        "source_orders": 161,
+        "orders": 159,
+        "item_sales_brl": "23885.47",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-02",
+        "source_orders": 195,
+        "orders": 193,
+        "item_sales_brl": "22872.20",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-03",
+        "source_orders": 216,
+        "orders": 214,
+        "item_sales_brl": "26102.52",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-04",
+        "source_orders": 256,
+        "orders": 251,
+        "item_sales_brl": "35149.77",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-05",
+        "source_orders": 195,
+        "orders": 193,
+        "item_sales_brl": "28490.43",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-06",
+        "source_orders": 121,
+        "orders": 120,
+        "item_sales_brl": "18739.64",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-07",
+        "source_orders": 91,
+        "orders": 89,
+        "item_sales_brl": "8816.76",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-08",
+        "source_orders": 122,
+        "orders": 118,
+        "item_sales_brl": "14064.70",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-09",
+        "source_orders": 148,
+        "orders": 146,
+        "item_sales_brl": "19360.95",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-10",
+        "source_orders": 134,
+        "orders": 129,
+        "item_sales_brl": "18127.59",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-11",
+        "source_orders": 127,
+        "orders": 123,
+        "item_sales_brl": "17719.10",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-12",
+        "source_orders": 124,
+        "orders": 117,
+        "item_sales_brl": "19551.98",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-07-13",
+        "source_orders": 168,
+        "orders": 167,
+        "item_sales_brl": "27644.23",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-14",
+        "source_orders": 148,
+        "orders": 142,
+        "item_sales_brl": "21542.92",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-15",
+        "source_orders": 152,
+        "orders": 148,
+        "item_sales_brl": "29518.60",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-16",
+        "source_orders": 245,
+        "orders": 238,
+        "item_sales_brl": "29990.09",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-17",
+        "source_orders": 221,
+        "orders": 216,
+        "item_sales_brl": "29532.13",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-18",
+        "source_orders": 307,
+        "orders": 302,
+        "item_sales_brl": "40860.90",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-19",
+        "source_orders": 253,
+        "orders": 249,
+        "item_sales_brl": "38426.79",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-20",
+        "source_orders": 250,
+        "orders": 247,
+        "item_sales_brl": "31898.19",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-21",
+        "source_orders": 187,
+        "orders": 184,
+        "item_sales_brl": "20845.68",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-22",
+        "source_orders": 215,
+        "orders": 213,
+        "item_sales_brl": "25903.42",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-23",
+        "source_orders": 307,
+        "orders": 298,
+        "item_sales_brl": "39296.34",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-24",
+        "source_orders": 271,
+        "orders": 264,
+        "item_sales_brl": "39903.00",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-25",
+        "source_orders": 268,
+        "orders": 264,
+        "item_sales_brl": "40183.26",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-07-26",
+        "source_orders": 247,
+        "orders": 244,
+        "item_sales_brl": "34744.03",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-07-27",
+        "source_orders": 189,
+        "orders": 186,
+        "item_sales_brl": "28104.86",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-28",
+        "source_orders": 176,
+        "orders": 172,
+        "item_sales_brl": "24813.32",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-07-29",
+        "source_orders": 188,
+        "orders": 182,
+        "item_sales_brl": "29453.61",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-07-30",
+        "source_orders": 288,
+        "orders": 278,
+        "item_sales_brl": "37606.96",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-07-31",
+        "source_orders": 322,
+        "orders": 313,
+        "item_sales_brl": "44804.02",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-08-01",
+        "source_orders": 311,
+        "orders": 306,
+        "item_sales_brl": "40244.22",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-02",
+        "source_orders": 302,
+        "orders": 292,
+        "item_sales_brl": "37834.35",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-03",
+        "source_orders": 314,
+        "orders": 308,
+        "item_sales_brl": "41477.14",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-04",
+        "source_orders": 245,
+        "orders": 236,
+        "item_sales_brl": "34646.27",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-08-05",
+        "source_orders": 276,
+        "orders": 269,
+        "item_sales_brl": "34701.48",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-06",
+        "source_orders": 372,
+        "orders": 363,
+        "item_sales_brl": "53475.41",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-08-07",
+        "source_orders": 370,
+        "orders": 353,
+        "item_sales_brl": "46744.20",
+        "canceled": 9
+      },
+      {
+        "purchase_date": "2018-08-08",
+        "source_orders": 316,
+        "orders": 310,
+        "item_sales_brl": "42449.38",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-09",
+        "source_orders": 289,
+        "orders": 280,
+        "item_sales_brl": "39659.48",
+        "canceled": 6
+      },
+      {
+        "purchase_date": "2018-08-10",
+        "source_orders": 256,
+        "orders": 249,
+        "item_sales_brl": "32841.77",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-08-11",
+        "source_orders": 188,
+        "orders": 185,
+        "item_sales_brl": "25916.03",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-08-12",
+        "source_orders": 197,
+        "orders": 191,
+        "item_sales_brl": "29150.53",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-08-13",
+        "source_orders": 292,
+        "orders": 284,
+        "item_sales_brl": "38245.22",
+        "canceled": 5
+      },
+      {
+        "purchase_date": "2018-08-14",
+        "source_orders": 316,
+        "orders": 311,
+        "item_sales_brl": "43900.96",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-08-15",
+        "source_orders": 288,
+        "orders": 282,
+        "item_sales_brl": "45376.15",
+        "canceled": 5
+      },
+      {
+        "purchase_date": "2018-08-16",
+        "source_orders": 320,
+        "orders": 316,
+        "item_sales_brl": "35166.77",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-08-17",
+        "source_orders": 257,
+        "orders": 249,
+        "item_sales_brl": "31124.03",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-08-18",
+        "source_orders": 198,
+        "orders": 193,
+        "item_sales_brl": "24157.50",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-19",
+        "source_orders": 204,
+        "orders": 204,
+        "item_sales_brl": "25487.39",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-08-20",
+        "source_orders": 256,
+        "orders": 251,
+        "item_sales_brl": "33749.50",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-08-21",
+        "source_orders": 243,
+        "orders": 238,
+        "item_sales_brl": "26274.06",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-08-22",
+        "source_orders": 187,
+        "orders": 185,
+        "item_sales_brl": "20247.24",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-08-23",
+        "source_orders": 144,
+        "orders": 142,
+        "item_sales_brl": "17030.87",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-24",
+        "source_orders": 99,
+        "orders": 96,
+        "item_sales_brl": "9440.71",
+        "canceled": 2
+      },
+      {
+        "purchase_date": "2018-08-25",
+        "source_orders": 69,
+        "orders": 69,
+        "item_sales_brl": "10599.41",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-08-26",
+        "source_orders": 73,
+        "orders": 73,
+        "item_sales_brl": "8070.71",
+        "canceled": 0
+      },
+      {
+        "purchase_date": "2018-08-27",
+        "source_orders": 67,
+        "orders": 66,
+        "item_sales_brl": "5345.91",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-08-28",
+        "source_orders": 44,
+        "orders": 39,
+        "item_sales_brl": "3673.91",
+        "canceled": 5
+      },
+      {
+        "purchase_date": "2018-08-29",
+        "source_orders": 14,
+        "orders": 11,
+        "item_sales_brl": "1546.04",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-08-30",
+        "source_orders": 4,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 4
+      },
+      {
+        "purchase_date": "2018-08-31",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-03",
+        "source_orders": 4,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-09-06",
+        "source_orders": 3,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 3
+      },
+      {
+        "purchase_date": "2018-09-10",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-11",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-12",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-13",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-17",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-20",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-25",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-26",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-09-29",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-10-01",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-10-03",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-10-16",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      },
+      {
+        "purchase_date": "2018-10-17",
+        "source_orders": 1,
+        "orders": 0,
+        "item_sales_brl": "0.00",
+        "canceled": 1
+      }
+    ],
+    "last_completed_purchase": "2018-08-29T15:00:37",
+    "orders_after_last_completed_purchase": 26,
+    "statuses_after_last_completed": {
+      "canceled": 25,
+      "shipped": 1
+    }
+  },
+  "checks": [
+    "one_row_per_order_and_person",
+    "raw_core_order_people_item_money_reconciliation",
+    "delivery_group_denominators_reconcile",
+    "retention_cohort_funnel_reconciles",
+    "category_people_and_repeaters_add_up",
+    "90_day_repeat_count_not_above_120_on_same_people",
+    "excluding_day0_cannot_increase_repeats",
+    "paired_months_every_calendar_day_observed",
+    "sales_order_aov_bridge_reconciles",
+    "category_state_mix_bridge_reconciles"
+  ],
+  "versions": {
+    "pandas": "3.0.3",
+    "numpy": "2.1.3",
+    "SQLAlchemy": "2.0.48",
+    "scipy": "1.18.1",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.1"
+  },
+  "analysis_sha256": {
+    "research/__init__.py": "fdbb4c27c47f375f3088412dc3b90071aa98963ddc540050df7e747254a27746",
+    "research/delivery.py": "15c58b3cbd369d3128289b1a10d300c90232d0d1a99140cbb58f97e2901812da",
+    "research/extract.py": "41d6c8663eeaeccc96a36e75e7e6143d89b3443116a8fa07c8ecabb5c42c9ba3",
+    "research/notebook.py": "c361a67cc1be860afb18c130707dd2afcbd94518b3eeefbffa54e6b1469cd2a2",
+    "research/report.py": "11b8845f391a1b4b9cbb81953b8603fe4563fc8badb6444b8f1c0004f0764d0e",
+    "research/retention.py": "33bca656745dafe71882b9a4db76f3e0b5e6bbfb955af27e7e23d5ec56b70918",
+    "research/run.py": "14e873315390a3e6204948fdbd6c660da0d2f3ca30d508b573e33ab4120c0803",
+    "research/statistics.py": "513b38f67fb302ea0fb4472766b1c42bbae8922f8c29d11d1db8c18502836bd3",
+    "research/time_series.py": "d660188593a4370bd4119e835b8beeaba7d39d19a803b2ae43a2fea98db9dbdc",
+    "research/verify.py": "8d9984b5d1844e988362e3dc04306ef88d1c57094a3c94e72897cea4cd870807",
+    "research/web.py": "bbe0d64c0f1b611ff6834d26141e4dfd8f7203d30d71ac9994717e9bc82c1f68"
+  }
+}

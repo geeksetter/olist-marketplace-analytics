@@ -1,0 +1,3 @@
+{"table": "order_items", "level": "error", "rule": "orphan_foreign_key", "column": "product_id", "message": "Ссылка не найдена в родительском CSV", "count": 1, "source_records": [2]}
+{"table": "products", "level": "warning", "rule": "zero_product_weight_g", "column": "product_weight_g", "message": "Нулевое значение допустимо схемой и сохранено без исправления", "count": 1, "source_records": [2]}
+{"table": "order_payments", "level": "warning", "rule": "zero_payment_installments", "column": "payment_installments", "message": "Нулевое значение допустимо схемой и сохранено без исправления", "count": 1, "source_records": [2]}

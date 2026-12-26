@@ -1,0 +1,175 @@
+{
+  "run_id": "20261226T224909Z-7852699271",
+  "started_at_utc": "2026-12-26T22:49:09.062801+00:00",
+  "status": "validation_failed",
+  "transaction": "not_started",
+  "policy": "atomic_full_snapshot_insert_or_verify",
+  "tables": {
+    "customers": {
+      "file": "olist_customers_dataset.csv",
+      "read": 2,
+      "read_complete": true,
+      "accepted": 2,
+      "rejected": 0,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "792411a0f40dccbfe0604a9209e4e55b0cf5fea0d93af24ccf369c923d0d4ca3",
+      "empty_to_null": {
+        "customer_id": 0,
+        "customer_unique_id": 0,
+        "customer_zip_code_prefix": 0,
+        "customer_city": 0,
+        "customer_state": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    },
+    "products": {
+      "file": "olist_products_dataset.csv",
+      "read": 1,
+      "read_complete": true,
+      "accepted": 1,
+      "rejected": 0,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "11325f8000d8ec5ea8854154df84edd01d94c249e96261faae308a0def3fd79a",
+      "empty_to_null": {
+        "product_id": 0,
+        "product_category_name": 1,
+        "product_name_lenght": 0,
+        "product_description_lenght": 0,
+        "product_photos_qty": 0,
+        "product_weight_g": 0,
+        "product_length_cm": 0,
+        "product_height_cm": 0,
+        "product_width_cm": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    },
+    "sellers": {
+      "file": "olist_sellers_dataset.csv",
+      "read": 1,
+      "read_complete": true,
+      "accepted": 1,
+      "rejected": 0,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "71be961ffbe5c9e10bc0c4725faaaf84ecda7831abcd2cbfc1fb2a088525e178",
+      "empty_to_null": {
+        "seller_id": 0,
+        "seller_zip_code_prefix": 0,
+        "seller_city": 0,
+        "seller_state": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    },
+    "orders": {
+      "file": "olist_orders_dataset.csv",
+      "read": 2,
+      "read_complete": true,
+      "accepted": 2,
+      "rejected": 0,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "be42cfc63d5f59386d2e6bda34da1fcbc23a43536cab1c03609197991f607405",
+      "empty_to_null": {
+        "order_id": 0,
+        "customer_id": 0,
+        "order_status": 0,
+        "order_purchase_timestamp": 0,
+        "order_approved_at": 0,
+        "order_delivered_carrier_date": 1,
+        "order_delivered_customer_date": 1,
+        "order_estimated_delivery_date": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    },
+    "order_items": {
+      "file": "olist_order_items_dataset.csv",
+      "read": 2,
+      "read_complete": true,
+      "accepted": 1,
+      "rejected": 1,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "5f5cf373cd0b187e023c1d9e3045c585ba999ed973a2437037b486656659f14f",
+      "empty_to_null": {
+        "order_id": 0,
+        "order_item_id": 0,
+        "product_id": 0,
+        "seller_id": 0,
+        "shipping_limit_date": 0,
+        "price": 0,
+        "freight_value": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    },
+    "order_payments": {
+      "file": "olist_order_payments_dataset.csv",
+      "read": 2,
+      "read_complete": true,
+      "accepted": 2,
+      "rejected": 0,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "5734700a27d87de3f85c1255f3c34b7f282260636f801aeacd310f70557e79a6",
+      "empty_to_null": {
+        "order_id": 0,
+        "payment_sequential": 0,
+        "payment_type": 0,
+        "payment_installments": 0,
+        "payment_value": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    },
+    "order_reviews": {
+      "file": "olist_order_reviews_dataset.csv",
+      "read": 2,
+      "read_complete": true,
+      "accepted": 2,
+      "rejected": 0,
+      "staged": 0,
+      "insert_attempted": 0,
+      "loaded": 0,
+      "unchanged": 0,
+      "sha256": "e90df585a7470613c364a6554f235898e8a4418a3db8cd621bc3eedd79e92a48",
+      "empty_to_null": {
+        "review_id": 0,
+        "order_id": 0,
+        "review_score": 0,
+        "review_comment_title": 0,
+        "review_comment_message": 1,
+        "review_creation_date": 0,
+        "review_answer_timestamp": 0
+      },
+      "exact_duplicate_extra_rows": 0
+    }
+  },
+  "completed_at_utc": "2026-12-26T22:49:09.080762+00:00",
+  "issues_summary": {
+    "error:order_items:orphan_foreign_key": 1,
+    "warning:products:zero_product_weight_g": 1,
+    "warning:order_payments:zero_payment_installments": 1
+  },
+  "error": {
+    "message": "Ошибки исходных данных; база не изменялась. Подробности в issues.jsonl"
+  },
+  "totals": {
+    "read": 12,
+    "accepted": 11,
+    "rejected": 1,
+    "loaded": 0,
+    "unchanged": 0
+  }
+}

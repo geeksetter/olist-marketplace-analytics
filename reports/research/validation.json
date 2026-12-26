@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "independent_raw_results": {
+    "delivery_raw": [
+      {
+        "late": false,
+        "orders": 82517,
+        "score_sum": 353493,
+        "low_scores": 7733,
+        "before_receipt_reviews": 174
+      },
+      {
+        "late": true,
+        "orders": 5972,
+        "score_sum": 13288,
+        "low_scores": 3802,
+        "before_receipt_reviews": 4274
+      }
+    ],
+    "retention_raw": [
+      {
+        "people": 68425,
+        "repeaters_90": 1596,
+        "after_day0_repeaters": 896
+      }
+    ],
+    "paired_sales_raw": [
+      {
+        "year": 2017,
+        "orders": 17055,
+        "item_sales_brl": "2326958.07",
+        "items": 19233
+      },
+      {
+        "year": 2018,
+        "orders": 39363,
+        "item_sales_brl": "5454903.48",
+        "items": 45145
+      }
+    ],
+    "boundary_cases": [
+      {
+        "label": "same_instant",
+        "passed": true
+      },
+      {
+        "label": "exactly_90_days",
+        "passed": true
+      },
+      {
+        "label": "inside_90_days",
+        "passed": true
+      },
+      {
+        "label": "end_at_observation_boundary",
+        "passed": true
+      },
+      {
+        "label": "incomplete_by_second",
+        "passed": true
+      }
+    ]
+  },
+  "analysis_assertions": [
+    "one_row_per_order_and_person",
+    "raw_core_order_people_item_money_reconciliation",
+    "delivery_group_denominators_reconcile",
+    "retention_cohort_funnel_reconciles",
+    "category_people_and_repeaters_add_up",
+    "90_day_repeat_count_not_above_120_on_same_people",
+    "excluding_day0_cannot_increase_repeats",
+    "paired_months_every_calendar_day_observed",
+    "sales_order_aov_bridge_reconciles",
+    "category_state_mix_bridge_reconciles"
+  ],
+  "wilson_boundaries": "passed",
+  "glm_convergence": "passed",
+  "source": "research/checks.sql; direct core tables; no analytics views in independent samples"
+}

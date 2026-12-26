@@ -1,0 +1,20 @@
+{"at_utc": "2026-12-26T22:48:43.138928+00:00", "event": "run_started"}
+{"at_utc": "2026-12-26T22:48:43.348298+00:00", "event": "file_read", "table": "customers", "read": 99441, "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2"}
+{"at_utc": "2026-12-26T22:48:43.802378+00:00", "event": "file_read", "table": "products", "read": 32951, "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"}
+{"at_utc": "2026-12-26T22:48:44.084881+00:00", "event": "file_read", "table": "sellers", "read": 3095, "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"}
+{"at_utc": "2026-12-26T22:48:44.478001+00:00", "event": "file_read", "table": "orders", "read": 99441, "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"}
+{"at_utc": "2026-12-26T22:48:45.468322+00:00", "event": "file_read", "table": "order_items", "read": 112650, "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279"}
+{"at_utc": "2026-12-26T22:48:46.351386+00:00", "event": "file_read", "table": "order_payments", "read": 103886, "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0"}
+{"at_utc": "2026-12-26T22:48:47.150064+00:00", "event": "file_read", "table": "order_reviews", "read": 99224, "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"}
+{"at_utc": "2026-12-26T22:48:47.871093+00:00", "event": "validation_passed", "accepted": 550688}
+{"at_utc": "2026-12-26T22:48:47.946917+00:00", "event": "schema_verified", "tables": 7}
+{"at_utc": "2026-12-26T22:48:51.713225+00:00", "event": "table_inserted_uncommitted", "table": "customers", "inserted": 99441, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:51.890939+00:00", "event": "table_inserted_uncommitted", "table": "products", "inserted": 32951, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:51.906445+00:00", "event": "table_inserted_uncommitted", "table": "sellers", "inserted": 3095, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:52.905988+00:00", "event": "table_inserted_uncommitted", "table": "orders", "inserted": 99441, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:54.396944+00:00", "event": "table_inserted_uncommitted", "table": "order_items", "inserted": 112650, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:55.095068+00:00", "event": "table_inserted_uncommitted", "table": "order_payments", "inserted": 103886, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:56.242607+00:00", "event": "table_inserted_uncommitted", "table": "order_reviews", "inserted": 99224, "unchanged": 0}
+{"at_utc": "2026-12-26T22:48:56.782173+00:00", "event": "reconciliation_passed_uncommitted"}
+{"at_utc": "2026-12-26T22:48:56.806803+00:00", "event": "transaction_committed"}
+{"at_utc": "2026-12-26T22:48:56.806930+00:00", "event": "run_finished", "status": "success", "transaction": "committed", "read": 550688, "accepted": 550688, "rejected": 0, "loaded": 550688, "unchanged": 0}

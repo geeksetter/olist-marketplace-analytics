@@ -1,0 +1,737 @@
+[
+  {
+    "table_schema": "analytics",
+    "table_name": "customer_history",
+    "column_name": "customer_unique_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "customer_history",
+    "column_name": "first_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "customer_history",
+    "column_name": "last_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "customer_history",
+    "column_name": "historical_order_count",
+    "data_type": "bigint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "order_item_id",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "product_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "seller_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "customer_unique_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "customer_state",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "order_status",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "order_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "purchase_month",
+    "data_type": "date",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "product_category_name",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "category_key",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "seller_state",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "shipping_limit_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "item_sales_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "item_facts",
+    "column_name": "freight_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_category_facts",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_category_facts",
+    "column_name": "category_key",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_category_facts",
+    "column_name": "product_category_name",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_category_facts",
+    "column_name": "item_count",
+    "data_type": "bigint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_category_facts",
+    "column_name": "item_sales_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_category_facts",
+    "column_name": "freight_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "customer_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "customer_unique_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "customer_state",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "customer_city",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_status",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "purchase_date",
+    "data_type": "date",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "purchase_month",
+    "data_type": "date",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "item_count",
+    "data_type": "bigint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "item_sales_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "freight_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "items_with_freight_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "payment_count",
+    "data_type": "bigint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "paid_brl",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "review_count",
+    "data_type": "bigint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "latest_review_id",
+    "data_type": "character varying",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "latest_review_score",
+    "data_type": "smallint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "latest_review_answer_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_approved_at",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_delivered_carrier_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_delivered_customer_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "order_estimated_delivery_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "is_completed_sale",
+    "data_type": "boolean",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "delivery_duration_valid",
+    "data_type": "boolean",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "delivery_days",
+    "data_type": "numeric",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "delivery_late",
+    "data_type": "boolean",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "late_calendar_days",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "carrier_before_approval",
+    "data_type": "boolean",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "order_facts",
+    "column_name": "customer_before_carrier",
+    "data_type": "boolean",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "source_coverage",
+    "column_name": "source_orders",
+    "data_type": "bigint",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "source_coverage",
+    "column_name": "min_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "source_coverage",
+    "column_name": "max_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "source_coverage",
+    "column_name": "min_purchase_date",
+    "data_type": "date",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "analytics",
+    "table_name": "source_coverage",
+    "column_name": "max_purchase_date",
+    "data_type": "date",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "customers",
+    "column_name": "customer_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "customers",
+    "column_name": "customer_unique_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "customers",
+    "column_name": "customer_zip_code_prefix",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "customers",
+    "column_name": "customer_city",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "customers",
+    "column_name": "customer_state",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "order_item_id",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "product_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "seller_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "shipping_limit_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "price",
+    "data_type": "numeric",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_items",
+    "column_name": "freight_value",
+    "data_type": "numeric",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_payments",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_payments",
+    "column_name": "payment_sequential",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_payments",
+    "column_name": "payment_type",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_payments",
+    "column_name": "payment_installments",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_payments",
+    "column_name": "payment_value",
+    "data_type": "numeric",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "review_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "review_score",
+    "data_type": "smallint",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "review_comment_title",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "review_comment_message",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "review_creation_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "order_reviews",
+    "column_name": "review_answer_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "customer_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_status",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_purchase_timestamp",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_approved_at",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_delivered_carrier_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_delivered_customer_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "orders",
+    "column_name": "order_estimated_delivery_date",
+    "data_type": "timestamp without time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_category_name",
+    "data_type": "text",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_name_lenght",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_description_lenght",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_photos_qty",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_weight_g",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_length_cm",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_height_cm",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "products",
+    "column_name": "product_width_cm",
+    "data_type": "integer",
+    "is_nullable": "YES"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "sellers",
+    "column_name": "seller_id",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "sellers",
+    "column_name": "seller_zip_code_prefix",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "sellers",
+    "column_name": "seller_city",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_schema": "core",
+    "table_name": "sellers",
+    "column_name": "seller_state",
+    "data_type": "character varying",
+    "is_nullable": "NO"
+  }
+]

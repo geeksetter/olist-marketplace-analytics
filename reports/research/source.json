@@ -1,0 +1,103 @@
+{
+  "provider": "PostgreSQL",
+  "version": "16.14 (Homebrew)",
+  "extracted_at_utc": "2026-12-26T22:53:52.327725+00:00",
+  "config": {
+    "stable_start": "2017-02-01",
+    "stable_end_exclusive": "2018-08-01",
+    "cohort_start": "2017-02-01",
+    "observation_end_exclusive": "2018-08-01",
+    "repeat_window_days": 90,
+    "sensitivity_window_days": 120,
+    "minimum_category_customers": 1000,
+    "confidence_level": 0.95,
+    "comparison_months": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "comparison_years": [
+      2017,
+      2018
+    ]
+  },
+  "coverage": {
+    "source_orders": 99441,
+    "min_purchase_timestamp": "2016-09-04T21:15:19",
+    "max_purchase_timestamp": "2018-10-17T17:30:18",
+    "min_purchase_date": "2016-09-04",
+    "max_purchase_date": "2018-10-17"
+  },
+  "parameters": {
+    "source_start": "2016-09-01",
+    "source_end": "2018-10-18T00:00:00",
+    "stable_start": "2017-02-01",
+    "cohort_start": "2017-02-01",
+    "observation_end": "2018-08-01",
+    "window_days": 90,
+    "sensitivity_days": 120
+  },
+  "raw_controls": {
+    "orders": 96478,
+    "people": 93358,
+    "items": 110197,
+    "item_sales_brl": "13221498.11"
+  },
+  "queries": {
+    "schema": {
+      "sql": "SELECT table_schema, table_name, column_name, data_type, is_nullable\nFROM information_schema.columns\nWHERE table_schema IN ('core','analytics')\nORDER BY table_schema, table_name, ordinal_position;\n\n",
+      "sha256": "f8e632728ed7422017acb62a37859b85f7ebffd5a94c1b168c5bac158d70f42b"
+    },
+    "coverage": {
+      "sql": "SELECT * FROM analytics.source_coverage;\n\n",
+      "sha256": "bdfdb50748bf249ba45c36d70e4014264bf51e7fef35c2798a0956219d3babd7"
+    },
+    "orders": {
+      "sql": "WITH ranked_categories AS (\n    SELECT *, count(*) OVER (PARTITION BY order_id) AS category_count,\n           row_number() OVER (PARTITION BY order_id ORDER BY item_sales_brl DESC, category_key) AS rn\n    FROM analytics.order_category_facts\n)\nSELECT f.order_id, f.customer_unique_id, f.customer_state, f.order_status,\n       f.order_purchase_timestamp, f.purchase_date, f.purchase_month,\n       f.item_count, f.item_sales_brl, f.is_completed_sale,\n       f.order_delivered_customer_date, f.order_estimated_delivery_date,\n       f.delivery_duration_valid, f.delivery_days, f.delivery_late, f.late_calendar_days,\n       f.review_count, f.latest_review_score, f.latest_review_answer_timestamp,\n       c.category_key AS primary_category, coalesce(c.category_count, 0) AS category_count\nFROM analytics.order_facts f LEFT JOIN ranked_categories c ON c.order_id=f.order_id AND c.rn=1\nWHERE f.order_purchase_timestamp >= :source_start AND f.order_purchase_timestamp < :source_end\nORDER BY f.order_purchase_timestamp, f.order_id;\n\n",
+      "sha256": "599ba2521f553050c197116b8963d8264bb48d3c41dfb0a5d5a4fc8706a1142a"
+    },
+    "cohorts": {
+      "sql": "WITH sales AS MATERIALIZED (\n    SELECT order_id, customer_unique_id, customer_state, order_purchase_timestamp,\n           item_sales_brl, item_count FROM analytics.order_facts WHERE is_completed_sale\n), first_orders AS (\n    SELECT DISTINCT ON (customer_unique_id) * FROM sales\n    ORDER BY customer_unique_id, order_purchase_timestamp, order_id\n), ranked_categories AS (\n    SELECT order_id, category_key, count(*) OVER (PARTITION BY order_id) AS category_count,\n           row_number() OVER (PARTITION BY order_id ORDER BY item_sales_brl DESC, category_key) AS rn\n    FROM analytics.order_category_facts\n), indexed AS (\n    SELECT f.*, c.category_key AS index_category, c.category_count AS index_category_count\n    FROM first_orders f JOIN ranked_categories c ON c.order_id=f.order_id AND c.rn=1\n)\nSELECT f.customer_unique_id, f.order_id AS index_order_id,\n       f.order_purchase_timestamp AS index_at, f.customer_state, f.index_category,\n       f.index_category_count, f.item_sales_brl AS index_sales_brl, f.item_count AS index_items,\n       f.order_purchase_timestamp >= :cohort_start AS start_eligible,\n       f.order_purchase_timestamp + make_interval(days => :window_days) <= :observation_end AS mature_90,\n       f.order_purchase_timestamp + make_interval(days => :sensitivity_days) <= :observation_end AS mature_120,\n       count(n.order_id) FILTER (WHERE n.order_purchase_timestamp < f.order_purchase_timestamp + make_interval(days => :window_days)) AS repeat_orders_90,\n       coalesce(bool_or(n.order_purchase_timestamp < f.order_purchase_timestamp + make_interval(days => :window_days)\n               AND n.order_purchase_timestamp::date > f.order_purchase_timestamp::date),false) AS repeat_90_after_day0,\n       coalesce(bool_or(n.order_purchase_timestamp < f.order_purchase_timestamp + make_interval(days => :window_days)\n               AND EXISTS (SELECT 1 FROM analytics.order_category_facts c WHERE c.order_id=n.order_id AND c.category_key=f.index_category)),false) AS same_category_90,\n       count(n.order_id) AS repeat_orders_120\nFROM indexed f LEFT JOIN sales n ON n.customer_unique_id=f.customer_unique_id AND n.order_id<>f.order_id\n    AND n.order_purchase_timestamp >= f.order_purchase_timestamp\n    AND n.order_purchase_timestamp < f.order_purchase_timestamp + make_interval(days => :sensitivity_days)\nGROUP BY f.customer_unique_id, f.order_id, f.order_purchase_timestamp, f.customer_state,\n         f.index_category, f.index_category_count, f.item_sales_brl, f.item_count\nORDER BY f.customer_unique_id;\n\n",
+      "sha256": "92645a8fee9ff2d6c3eaee41c0553b1a3854f8bdd7218fb56a990d92b0fc19ca"
+    },
+    "monthly": {
+      "sql": "WITH months AS (\n    SELECT generate_series(date_trunc('month',CAST(:source_start AS timestamp)),\n      date_trunc('month',CAST(:source_end AS timestamp)-interval '1 microsecond'),interval '1 month')::date AS month\n), actual AS (\n    SELECT purchase_month AS month, count(*) AS source_orders, count(DISTINCT purchase_date) AS observed_days,\n      min(purchase_date) AS first_observed_day, max(purchase_date) AS last_observed_day,\n      count(*) FILTER(WHERE is_completed_sale) AS orders,\n      coalesce(sum(item_sales_brl) FILTER(WHERE is_completed_sale),0) AS item_sales_brl,\n      coalesce(sum(item_count) FILTER(WHERE is_completed_sale),0) AS items,\n      count(*) FILTER(WHERE order_status='canceled') AS canceled,\n      count(*) FILTER(WHERE order_status='unavailable') AS unavailable\n    FROM analytics.order_facts GROUP BY purchase_month\n)\nSELECT m.month, coalesce(a.source_orders,0) AS source_orders, coalesce(a.observed_days,0) AS observed_days,\n  extract(day FROM(m.month+interval '1 month'-interval '1 day'))::int AS calendar_days,\n  a.first_observed_day, a.last_observed_day, coalesce(a.orders,0) AS orders,\n  coalesce(a.item_sales_brl,0) AS item_sales_brl, coalesce(a.items,0) AS items,\n  coalesce(a.canceled,0) AS canceled, coalesce(a.unavailable,0) AS unavailable\nFROM months m LEFT JOIN actual a USING(month) ORDER BY m.month;\n\n",
+      "sha256": "ff96e34c7ee1471fbe6c5ae3e19746a256d221529356e189071e40fa87e6ee68"
+    },
+    "daily": {
+      "sql": "SELECT purchase_date, count(*) AS source_orders, count(*) FILTER(WHERE is_completed_sale) AS orders,\n  coalesce(sum(item_sales_brl) FILTER(WHERE is_completed_sale),0) AS item_sales_brl,\n  count(*) FILTER(WHERE order_status='canceled') AS canceled\nFROM analytics.order_facts\nWHERE order_purchase_timestamp >= :stable_start AND order_purchase_timestamp < :source_end\nGROUP BY purchase_date ORDER BY purchase_date;\n\n",
+      "sha256": "5788e52f90c75618c2ac41ef4b68b955559b2aa669f58987d99a5df8b2c1a4d8"
+    },
+    "raw_controls": {
+      "sql": "SELECT count(DISTINCT o.order_id) AS orders, count(DISTINCT c.customer_unique_id) AS people,\n       count(*) AS items, sum(i.price) AS item_sales_brl\nFROM core.orders o JOIN core.customers c USING(customer_id) JOIN core.order_items i USING(order_id)\nWHERE o.order_status='delivered';\n",
+      "sha256": "af1cd13abfe089d965d42d98d00361125cf430e77322cdbcd46362a80fb0a764"
+    }
+  },
+  "source_files": [
+    "analytics/views.sql",
+    "docs/metrics.md",
+    "docs/source_manifest.json",
+    "research/extract.sql"
+  ],
+  "source_sha256": {
+    "analytics/views.sql": "4eb0436b5145e7de8cf81bfb72f16f64cdd51184ed747884edd40c236a36272f",
+    "docs/metrics.md": "0584818c89458d593fb671038a9e565c6f4fd126ab2a3aa230d45cfa3d5bfd1c",
+    "docs/source_manifest.json": "773a4101c4eebd9a89c881bbdb8e365c365b12067e5f9b143d1d272ee3b3cae4",
+    "research/extract.sql": "631952b41358e7c9a38e9279348c8af9da68a1c3a3432e49d68e5854df3492a8"
+  },
+  "cache_rows": {
+    "orders": 99441,
+    "cohorts": 93358,
+    "monthly": 26,
+    "daily": 592
+  },
+  "cache_sha256": {
+    "orders": "bebcc8b6b9c58a02541ae41b4423b6df0f9ab9eee30cd5065ecf29c50cf6bbfc",
+    "cohorts": "c3f07fd9b525204032c2ec1f29fe796ee774e33c4831d47fc8296f9ecf123b3b",
+    "monthly": "6b16fea52a2fa7fb22461b933d1852314ddb71e94c2d260d9b3fbcc771b69fcd",
+    "daily": "a34abf31586ff50e5dbffbead4b0662be6bd50cb106e7a26ab588ae18bd35f33"
+  }
+}

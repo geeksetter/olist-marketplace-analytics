@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-12-26T22:48:34.120934+00:00",
+  "isolation": "Disposable cluster, private Unix socket, TCP disabled; cluster removed after check",
+  "source": "Original Kaggle Olist version 2; all seven CSVs",
+  "artifacts_sha256": {
+    "database/check_data.sql": "cd90e5d4eba1cae8c3508964ad889615256f1532fb7608c7f1a3d0ef6907dd2d",
+    "database/check_structure.sql": "d59f11764d12275133ae31d9ac2d48bf468c742ec31dd3218434cc01d8eb52da",
+    "database/indexes.sql": "4e1eed5ae9c8c96d77e7a1d9a42f81fa9158d8a41579996e126b2779704a8e8b",
+    "database/schema.sql": "cc66bf10f04814c8f40dbe05ec69451b315011ad0be6c2db6604119c0af3f0f3"
+  },
+  "table_rows": {
+    "customers": 99441,
+    "products": 32951,
+    "sellers": 3095,
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "order_reviews": 99224
+  },
+  "constraints_checked": [
+    "duplicate_customer_rejected",
+    "duplicate_review_pair_rejected",
+    "orphan_payment_rejected",
+    "negative_price_rejected",
+    "nan_price_rejected",
+    "invalid_score_rejected",
+    "missing_purchase_time_rejected"
+  ],
+  "postgresql_version": "16.14 (Homebrew)",
+  "indexes_can_be_reapplied": true,
+  "empty_database_ddl": "passed",
+  "all_column_null_counts_match_source": true,
+  "money_checks": {
+    "order_items.price": "13591643.70",
+    "order_items.freight_value": "2251909.54",
+    "order_payments.payment_value": "16008872.12"
+  },
+  "check_sql_files_execute": true,
+  "non_unique_review_ids_preserved": 789,
+  "zero_installment_rows_preserved": 2,
+  "delivered_without_delivery_time_preserved": 8,
+  "distinct_people": 96096,
+  "total_rows": 550688,
+  "completed_at_utc": "2026-12-26T22:48:40.557134+00:00",
+  "temporary_cluster_removed": true
+}

@@ -1,0 +1,5 @@
+estimate,se,ci_low,ci_high,p_value,n,model,formula,clusters,late_orders,on_time_orders,duration_estimate,duration_ci_low,duration_ci_high
+-2.058830662841534,0.02056520006819637,-2.09913771431006,-2.0185236113730083,0.0,88489,raw,score ~ late,85692,5972,82517,,,
+-2.004030930860326,0.021112904572343136,-2.0454114634311495,-1.9626503982895023,0.0,88489,adjusted,score ~ late + log_sales + log_items + category_count + C(customer_state) + C(primary_category) + C(month),85692,5972,82517,,,
+-0.559324969303987,0.03423266637503764,-0.6264197624938361,-0.4922301761141379,5.216449602179854e-60,84041,after_receipt,score ~ late + log_sales + log_items + category_count + C(customer_state) + C(primary_category) + C(month),81563,1698,82343,,,
+-1.5536561998284122,0.02985765681696316,-1.6121761318524168,-1.4951362678044076,0.0,88489,with_duration,score ~ late + delivery_days + log_sales + log_items + category_count + C(customer_state) + C(primary_category) + C(month),85692,5972,82517,-0.02096219908374427,-0.02309154803284708,-0.01883285013464146

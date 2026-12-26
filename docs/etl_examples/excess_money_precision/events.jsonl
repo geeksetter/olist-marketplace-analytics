@@ -1,0 +1,9 @@
+{"at_utc": "2026-12-26T22:49:09.087364+00:00", "event": "run_started"}
+{"at_utc": "2026-12-26T22:49:09.088181+00:00", "event": "file_read", "table": "customers", "read": 2, "sha256": "792411a0f40dccbfe0604a9209e4e55b0cf5fea0d93af24ccf369c923d0d4ca3"}
+{"at_utc": "2026-12-26T22:49:09.090268+00:00", "event": "file_read", "table": "products", "read": 1, "sha256": "11325f8000d8ec5ea8854154df84edd01d94c249e96261faae308a0def3fd79a"}
+{"at_utc": "2026-12-26T22:49:09.092531+00:00", "event": "file_read", "table": "sellers", "read": 1, "sha256": "71be961ffbe5c9e10bc0c4725faaaf84ecda7831abcd2cbfc1fb2a088525e178"}
+{"at_utc": "2026-12-26T22:49:09.094124+00:00", "event": "file_read", "table": "orders", "read": 2, "sha256": "be42cfc63d5f59386d2e6bda34da1fcbc23a43536cab1c03609197991f607405"}
+{"at_utc": "2026-12-26T22:49:09.097017+00:00", "event": "file_read", "table": "order_items", "read": 2, "sha256": "ffa2a56d6bef8512d9532b97772862a58d03dc2c9d5064b54859f3079764be40"}
+{"at_utc": "2026-12-26T22:49:09.099176+00:00", "event": "file_read", "table": "order_payments", "read": 2, "sha256": "5734700a27d87de3f85c1255f3c34b7f282260636f801aeacd310f70557e79a6"}
+{"at_utc": "2026-12-26T22:49:09.100961+00:00", "event": "file_read", "table": "order_reviews", "read": 2, "sha256": "e90df585a7470613c364a6554f235898e8a4418a3db8cd621bc3eedd79e92a48"}
+{"at_utc": "2026-12-26T22:49:09.103944+00:00", "event": "run_finished", "status": "validation_failed", "transaction": "not_started", "read": 12, "accepted": 11, "rejected": 1, "loaded": 0, "unchanged": 0}
